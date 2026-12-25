@@ -1,0 +1,9 @@
+{%- doc -%}
+  Deler en tekst op i linjer, så hver linje kan animeres.
+  @param {string} text - Tekst med linjeskift
+{%- enddoc -%}
+{%- assign parts = text | strip | newline_to_br | split: '<br />' -%}
+{%- for part in parts -%}
+  {%- assign clean = part | strip -%}
+  {%- if clean != blank %} <span class="line"><span>{{ clean }}</span></span>{% endif -%}
+{%- endfor -%}

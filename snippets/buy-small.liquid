@@ -1,0 +1,29 @@
+{%- doc -%}
+  Knap på et produktkort. Lægger produktet i kurven, eller går til produktsiden, når der skal vælges variant.
+  @param {product} product - Produktet
+  @param {boolean} [short] - Kort knaptekst
+{%- enddoc -%}
+{%- liquid
+  assign choose = 'product.choose_variant' | t
+  for option in product.options
+    assign name = option | downcase
+    if name contains 'størrelse'
+      assign choose = 'product.choose_size' | t
+    endif
+  endfor
+  assign label = 'product.add' | t
+  if short
+    assign choose = 'product.choose' | t
+    assign label = 'product.add_short' | t
+  endif
+-%}
+{%- if product.available == false -%}
+  <a class="pill solid buy quiet" href="{{ product.url }}" aria-label="{{ 'product.sold_out' | t }}: {{ product.title | escape }}">{{ 'product.sold_out' | t }}</a>
+{%- elsif product.variants.size > 1 -%}
+  <a class="pill solid buy" href="{{ product.url }}" aria-label="{{ choose }}: {{ product.title | escape }}">{{ choose }}</a>
+{%- else -%}
+  <form method="post" action="{{ routes.cart_add_url }}" data-add-form{% if short %} data-stay{% endif %}>
+    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+    <button type="submit" class="pill solid buy" aria-label="{{ label }}: {{ product.title | escape }}">{{ label }}</button>
+  </form>
+{%- endif -%}

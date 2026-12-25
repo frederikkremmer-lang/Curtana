@@ -1,0 +1,33 @@
+{%- if section.blocks.size > 0 -%}
+<section class="testimonials" aria-labelledby="rev-{{ section.id }}">
+  <h2 class="h-section" style="margin-top:0" id="rev-{{ section.id }}">{{ section.settings.heading }}</h2>
+  <ul>
+    {%- for block in section.blocks -%}
+      <li {{ block.shopify_attributes }}><figure class="t-card">
+        <div>
+          <span class="stars" role="img" aria-label="{{ block.settings.stars }}/5">{% for i in (1..5) %}<svg{% if i > block.settings.stars %} class="off"{% endif %} aria-hidden="true"><use href="#i-star"/></svg>{% endfor %}</span>
+          <blockquote>{{ block.settings.text }}</blockquote>
+        </div>
+        <figcaption><b>{{ block.settings.name }}</b><span>{{ block.settings.date }}</span></figcaption>
+      </figure></li>
+    {%- endfor -%}
+  </ul>
+</section>
+{%- elsif request.design_mode -%}
+<section class="testimonials"><p class="note">Anmeldelser: Sektionen er skjult for kunderne, indtil du tilføjer rigtige anmeldelser.</p></section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Anmeldelser",
+  "max_blocks": 12,
+  "settings": [ { "type": "paragraph", "content": "Brug kun anmeldelser fra rigtige kunder." }, { "type": "text", "id": "heading", "label": "Overskrift", "default": "Det siger kunderne" } ],
+  "blocks": [ { "type": "review", "name": "Anmeldelse", "settings": [
+    { "type": "text", "id": "name", "label": "Navn" },
+    { "type": "range", "id": "stars", "label": "Stjerner", "min": 1, "max": 5, "step": 1, "default": 5 },
+    { "type": "textarea", "id": "text", "label": "Tekst" },
+    { "type": "text", "id": "date", "label": "Dato" }
+  ] } ],
+  "disabled_on": { "groups": [ "header", "footer" ] },
+  "presets": [ { "name": "Anmeldelser" } ]
+}
+{% endschema %}

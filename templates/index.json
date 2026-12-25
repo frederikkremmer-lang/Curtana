@@ -1,0 +1,247 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "heading": "Smyk hverdagen",
+        "title_scale": 100,
+        "tagline": "Smykker, du\nfår brugt",
+        "button_label": "Se smykkerne",
+        "show_products": true,
+        "card_value": "[fri fragt]",
+        "card_text": "Køb for mere, og fragten er gratis"
+      }
+    },
+    "categories": {
+      "type": "category-tiles",
+      "blocks": {
+        "category_1": {
+          "type": "category",
+          "settings": {
+            "title": "Ringe",
+            "fallback": "ringe"
+          }
+        },
+        "category_2": {
+          "type": "category",
+          "settings": {
+            "title": "Halskæder",
+            "fallback": "halskaeder"
+          }
+        },
+        "category_3": {
+          "type": "category",
+          "settings": {
+            "title": "Øreringe",
+            "fallback": "oereringe"
+          }
+        },
+        "category_4": {
+          "type": "category",
+          "settings": {
+            "title": "Armbånd",
+            "fallback": "armbaand"
+          }
+        }
+      },
+      "block_order": [
+        "category_1",
+        "category_2",
+        "category_3",
+        "category_4"
+      ],
+      "settings": {
+        "heading": "Find det,\ndu leder efter",
+        "anchor": "kategorier"
+      }
+    },
+    "products": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "Alle\nsmykker",
+        "text": "Tryk på et billede for at se størrelser, nærbilleder og detaljer.",
+        "limit": 12,
+        "show_filter": true,
+        "anchor": "smykker"
+      }
+    },
+    "spotlight": {
+      "type": "spotlight",
+      "blocks": {
+        "spot_1": {
+          "type": "spot",
+          "settings": {
+            "word_1": "Én",
+            "word_2": "Ring",
+            "word_3": "Gør",
+            "word_4": "Meget"
+          }
+        },
+        "spot_2": {
+          "type": "spot",
+          "settings": {
+            "word_1": "Tæt",
+            "word_2": "På",
+            "word_3": "Dit",
+            "word_4": "Hjerte"
+          }
+        },
+        "spot_3": {
+          "type": "spot",
+          "settings": {
+            "word_1": "Drej",
+            "word_2": "Hovedet",
+            "word_3": "Helt",
+            "word_4": "Langsomt"
+          }
+        }
+      },
+      "block_order": [
+        "spot_1",
+        "spot_2",
+        "spot_3"
+      ],
+      "settings": {
+        "circle_value": "[retur]",
+        "circle_text": "til at sende det retur",
+        "card_heading": "Start her",
+        "card_text": "Tre smykker at begynde med: et til hånden, et til halsen og et til ørerne."
+      }
+    },
+    "steps": {
+      "type": "steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "heading": "Vælg dit smykke",
+            "text": "Åbn et billede for at se smykket tæt på og læse, hvad det er lavet af."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "heading": "Tjek størrelsen",
+            "text": "Det gælder kun ringe. Størrelsesguiden ligger lige ved knapperne."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "heading": "Vi sender det",
+            "text": "Du har din pakke på [levering]."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "heading": "Prøv det hjemme",
+            "text": "Passer det ikke? Du har [retur] til at sende det retur."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ],
+      "settings": {
+        "heading": "Sådan handler du",
+        "anchor": "saadan-handler-du"
+      }
+    },
+    "promise": {
+      "type": "promise",
+      "settings": {
+        "heading": "Er du i tvivl?\nPrøv det først",
+        "text": "<p>Smykker er svære at bedømme på en skærm. Bestil dem hjem, og prøv dem. Er de ikke noget for dig, sender du dem ubrugte retur og får pengene tilbage.</p>",
+        "button_label": "Find dit smykke",
+        "number_text": "dage til at ombestemme dig"
+      }
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {
+        "heading": "Det siger kunderne"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Hvor lang er leveringstiden?",
+            "answer": "<p>Du har din pakke på [levering]. Den sendes direkte fra vores leverandører, så smykker fra forskellige leverandører kan komme i hver sin pakke.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Hvad koster fragten?",
+            "answer": "<p>Fragten koster [fragt] og er gratis, når du køber for [fri fragt] eller mere.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Kan jeg sende det retur?",
+            "answer": "<p>Ja. Du har [retur], fra du får pakken, til at sende ubrugte smykker retur. Skriv først til [email], så fortæller vi, hvor du skal sende det hen.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Hvad gør jeg, hvis der er en fejl?",
+            "answer": "<p>Du har 2 års reklamationsret. Send os en mail med et billede af fejlen, så finder vi en løsning.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Er det ægte guld og diamanter?",
+            "answer": "<p>Nej. Det er modesmykker i belagt metal med krystal, glas eller glasperler. Under hvert smykke står der, hvad det er lavet af.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Hvordan finder jeg min ringstørrelse?",
+            "answer": "<p>Mål den indvendige bredde på en ring, du allerede bruger. Find så målet i størrelsesguiden, som ligger ved alle ringe.</p>"
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "question": "Hvordan passer jeg på mine smykker?",
+            "answer": "<p>Hold dem tørre, tag dem på efter parfume og creme, og læg dem i en pose, når du tager dem af.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6",
+        "question_7"
+      ],
+      "settings": {
+        "heading": "Godt\nat vide",
+        "anchor": "hjaelp"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "categories",
+    "products",
+    "spotlight",
+    "steps",
+    "promise",
+    "reviews",
+    "faq"
+  ]
+}

@@ -1,0 +1,12 @@
+{%- if recommendations.performed and recommendations.products_count > 0 -%}
+  {%- for product in recommendations.products limit: 2 -%}
+    <li>
+      {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+      <a class="nm" href="{{ product.url }}">{{ product.title }}<small>{% render 'price', price: product.price, compare: product.compare_at_price, varies: product.price_varies %}</small></a>
+      {% render 'buy-small', product: product, short: true %}
+    </li>
+  {%- endfor -%}
+{%- endif -%}
+{% schema %}
+{ "name": "Anbefalinger", "settings": [] }
+{% endschema %}

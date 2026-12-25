@@ -1,0 +1,33 @@
+{%- doc -%}
+  Et produktkort i et gitter.
+  @param {product} product - Produktet
+  @param {number} [index] - Placering i gitteret, styrer forsinkelsen
+{%- enddoc -%}
+{%- liquid
+  assign delay = index | default: 0 | modulo: 4 | times: 90
+  assign material = product.metafields.custom.materiale.value
+-%}
+<article class="product" data-product data-type="{{ product.type | handle }}" data-price="{{ product.price }}" data-inview='{"y":40}' data-spring="180,26" data-delay="{{ delay }}">
+  <a class="shot" href="{{ product.url }}" tabindex="-1" aria-hidden="true" data-hover='{"scale":1.04}' data-hspring="300,22"><span data-target>
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 900 | image_tag: class: 'cover', loading: 'lazy', widths: '300,450,600,900', sizes: '(min-width: 1024px) 24vw, (min-width: 768px) 32vw, 48vw', alt: '' }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'cover-svg' }}
+    {%- endif -%}
+  </span></a>
+  {%- if product.available == false -%}
+    <span class="tag">{{ 'product.sold_out' | t }}</span>
+  {%- elsif product.compare_at_price > product.price -%}
+    <span class="tag">{{ 'product.sale' | t }}</span>
+  {%- elsif product.tags contains 'Nyhed' -%}
+    <span class="tag">Nyhed</span>
+  {%- endif -%}
+  <div class="meta">
+    <div>
+      <h3><a href="{{ product.url }}">{{ product.title }}</a></h3>
+      {%- if material != blank -%}<p class="mat">{{ material }}</p>{%- endif -%}
+    </div>
+    <p class="price">{% render 'price', price: product.price, compare: product.compare_at_price, varies: product.price_varies %}</p>
+  </div>
+  {% render 'buy-small', product: product %}
+</article>

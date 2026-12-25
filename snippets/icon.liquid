@@ -1,0 +1,6 @@
+{%- doc -%}
+  Et ikon fra temaets ikonsæt.
+  @param {string} name - mark, plus, box, star, truck, back, arrow, x, check
+  @param {string} [class] - Ekstra CSS-klasse
+{%- enddoc -%}
+<svg class="ico{% if class %} {{ class }}{% endif %}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"/></svg>

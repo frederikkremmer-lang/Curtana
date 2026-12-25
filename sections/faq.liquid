@@ -1,0 +1,26 @@
+<section class="testimonials" aria-labelledby="faq-{{ section.id }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handle }}"{% endif %}>
+  <div class="faq">
+    <h2 class="h-section" style="margin-top:0" id="faq-{{ section.id }}" data-lines>{% render 'lines', text: section.settings.heading %}</h2>
+    <div>
+      {%- for block in section.blocks -%}
+        <details class="acc" {{ block.shopify_attributes }}><summary>{{ block.settings.question }}{% render 'icon', name: 'plus' %}</summary><div class="rte">{% render 'tokens', text: block.settings.answer %}</div></details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Spørgsmål og svar",
+  "max_blocks": 30,
+  "settings": [
+    { "type": "textarea", "id": "heading", "label": "Overskrift", "default": "Godt\nat vide" },
+    { "type": "text", "id": "anchor", "label": "Anker til menulinks", "default": "hjaelp", "info": "Link til sektionen med /#hjaelp" }
+  ],
+  "blocks": [ { "type": "question", "name": "Spørgsmål", "settings": [
+    { "type": "text", "id": "question", "label": "Spørgsmål", "default": "Hvor lang er leveringstiden?" },
+    { "type": "richtext", "id": "answer", "label": "Svar", "default": "<p>Du har din pakke på [levering].</p>" }
+  ] } ],
+  "disabled_on": { "groups": [ "header", "footer" ] },
+  "presets": [ { "name": "Spørgsmål og svar", "blocks": [ { "type": "question" } ] } ]
+}
+{% endschema %}

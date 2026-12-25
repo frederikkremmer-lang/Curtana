@@ -1,0 +1,162 @@
+{%- liquid
+  assign chosen = product.selected_variant
+  assign multi = false
+  if product.variants.size > 1
+    assign multi = true
+  else
+    assign chosen = product.variants.first
+  endif
+  assign shown = chosen | default: product.selected_or_first_available_variant
+  assign form_id = 'product-form-' | append: section.id
+  assign first_media = shown.featured_media | default: product.featured_media
+-%}
+<div class="p-page" data-product-page data-url="{{ product.url }}">
+  <div class="p-grid">
+    <div class="p-gal">
+      <div class="pic" data-gallery>
+        {%- for media in product.media -%}
+          <div style="height:100%" data-media="{{ media.id }}"{% unless media.id == first_media.id %} hidden{% endunless %}>
+            {%- if media.media_type == 'image' -%}
+              {%- if media.id == first_media.id -%}
+                {{ media | image_url: width: 1400 | image_tag: class: 'cover', loading: 'eager', fetchpriority: 'high', widths: '500,800,1100,1400', sizes: '(min-width: 768px) 50vw, 96vw' }}
+              {%- else -%}
+                {{ media | image_url: width: 1400 | image_tag: class: 'cover', loading: 'lazy', widths: '500,800,1100,1400', sizes: '(min-width: 768px) 50vw, 96vw' }}
+              {%- endif -%}
+            {%- else -%}
+              {{ media | media_tag }}
+            {%- endif -%}
+          </div>
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'cover-svg' }}
+        {%- endfor -%}
+      </div>
+      {%- if product.media.size > 1 -%}
+        <div class="thumbs">
+          {%- for media in product.media -%}
+            {%- assign total = product.media.size -%}
+            <button type="button" data-thumb="{{ media.id }}" aria-pressed="{% if media.id == first_media.id %}true{% else %}false{% endif %}" aria-label="{{ 'product.image_of' | t: index: forloop.index, total: total }}">{{ media.preview_image | image_url: width: 160, height: 160, crop: 'center' | image_tag: class: 'cover', loading: 'lazy', alt: '' }}</button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="p-info">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            {% render block %}
+          {%- when 'title' -%}
+            <h1 {{ block.shopify_attributes }}>{{ product.title }}</h1>
+          {%- when 'price' -%}
+            {%- assign varies = false -%}
+            {%- if chosen == blank and product.price_varies -%}{%- assign varies = true -%}{%- endif -%}
+            <p class="p-price" data-price {{ block.shopify_attributes }}>
+              {%- if varies -%}{% render 'price', price: product.price, varies: true %}{%- else -%}{% render 'price', price: shown.price, compare: shown.compare_at_price %}{%- endif -%}
+            </p>
+            {%- if shown.unit_price_measurement -%}<p class="p-unit">{{ shown.unit_price | unit_price_with_measurement: shown.unit_price_measurement }}</p>{%- endif -%}
+          {%- when 'description' -%}
+            {%- if product.description != blank -%}<div class="p-desc rte" {{ block.shopify_attributes }}>{{ product.description }}</div>{%- endif -%}
+          {%- when 'facts' -%}
+            {%- assign material = product.metafields.custom.materiale.value -%}
+            <ul class="facts" {{ block.shopify_attributes }}>
+              {%- if b.show_material and material != blank -%}<li>{% render 'icon', name: 'check' %}<span>{{ material }}</span></li>{%- endif -%}
+              {%- if b.text_1 != blank -%}<li>{% render 'icon', name: 'check' %}<span>{% render 'tokens', text: b.text_1 %}</span></li>{%- endif -%}
+              {%- if b.text_2 != blank -%}<li>{% render 'icon', name: 'check' %}<span>{% render 'tokens', text: b.text_2 %}</span></li>{%- endif -%}
+              {%- if b.show_shipping and settings.free_shipping_over > 0 -%}
+                {%- assign goal = settings.free_shipping_over | times: 100 -%}
+                {%- assign amount = goal | money_without_trailing_zeros -%}
+                <li>{% render 'icon', name: 'check' %}<span>{% if shown.price >= goal %}{{ 'product.free_on_this' | t }}{% else %}{{ 'product.free_over' | t: amount: amount }}{% endif %}</span></li>
+              {%- endif -%}
+            </ul>
+          {%- when 'variants' -%}
+            {%- if multi -%}
+              <div data-options {{ block.shopify_attributes }}>
+                {%- for option in product.options_with_values -%}
+                  {%- assign option_index = forloop.index0 -%}
+                  {%- assign name = option.name | downcase -%}
+                  <fieldset class="sizes" data-option="{{ option_index }}">
+                    <legend>{{ option.name }}</legend>
+                    <div>
+                      {%- for value in option.values -%}
+                        <label><input type="radio" form="{{ form_id }}" name="options[{{ option.name | escape }}]" value="{{ value | escape }}"{% if chosen.options[option_index] == value or option.values.size == 1 %} checked{% endif %}><span>{{ value }}</span></label>
+                      {%- endfor -%}
+                    </div>
+                    <p class="need-size" role="alert" data-need hidden>{{ 'product.need_choice' | t: option: name }}</p>
+                  </fieldset>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          {%- when 'buy' -%}
+            <div {{ block.shopify_attributes }}>
+              {%- form 'product', product, id: form_id, data-add-form: '', data-main-form: '', novalidate: 'novalidate' -%}
+                <input type="hidden" name="id" value="{{ chosen.id }}" data-variant-id{% if multi %} disabled{% endif %}>
+                {%- if multi -%}
+                  <noscript><label><span class="sr-only">{{ 'product.variants' | t }}</span><select name="id" class="noscript-select">{% for v in product.variants %}<option value="{{ v.id }}"{% unless v.available %} disabled{% endunless %}>{{ v.title }}: {{ v.price | money }}</option>{% endfor %}</select></label></noscript>
+                {%- endif -%}
+                <button type="submit" class="pill solid wide js-main-buy" data-buy{% unless product.available %} disabled{% endunless %}>{% if product.available %}{{ 'product.add' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</button>
+                <p class="cart-error" role="alert" data-error hidden></p>
+              {%- endform -%}
+            </div>
+          {%- when 'assurance' -%}
+            <div class="assure" {{ block.shopify_attributes }}>{% render 'icon', name: 'back' %}<div><b>{% render 'tokens', text: b.heading %}</b><span>{% render 'tokens', text: b.text %}</span></div></div>
+          {%- when 'related' -%}
+            <div class="pairs" data-related="{{ routes.product_recommendations_url }}?section_id=product-recommendations&product_id={{ product.id }}&limit=2" hidden {{ block.shopify_attributes }}><h2 style="font-size:1rem">{{ b.heading }}</h2><ul></ul></div>
+          {%- when 'size_guide' -%}
+            {%- assign has_size = false -%}
+            {%- for option in product.options -%}{%- assign name = option | downcase -%}{%- if name contains 'størrelse' or name == 'size' -%}{%- assign has_size = true -%}{%- endif -%}{%- endfor -%}
+            {%- if has_size -%}
+              {%- assign rows = b.rows | newline_to_br | split: '<br />' -%}
+              <details class="acc" {{ block.shopify_attributes }}><summary>{{ b.heading }}{% render 'icon', name: 'plus' %}</summary>
+                <table><thead><tr><th scope="col">{{ b.col_1 }}</th><th scope="col">{{ b.col_2 }}</th></tr></thead><tbody>
+                  {%- for row in rows -%}{%- assign cells = row | split: '|' -%}{%- if cells.size > 1 -%}<tr><td>{{ cells[0] | strip }}</td><td>{{ cells[1] | strip }}</td></tr>{%- endif -%}{%- endfor -%}
+                </tbody></table>
+              </details>
+            {%- endif -%}
+          {%- when 'accordion' -%}
+            <details class="acc" {{ block.shopify_attributes }}><summary>{{ b.heading }}{% render 'icon', name: 'plus' %}</summary><div class="rte">{% render 'tokens', text: b.text %}</div></details>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+  <div class="p-bar"><b data-price-bar>{{ shown.price | money }}</b><button type="submit" form="{{ form_id }}" class="pill solid" data-buy{% unless product.available %} disabled{% endunless %}>{% if product.available %}{{ 'product.add' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</button></div>
+
+  <script type="application/json" data-variants>[
+    {%- for v in product.variants -%}
+      {%- capture price_html -%}{% render 'price', price: v.price, compare: v.compare_at_price %}{%- endcapture -%}
+      {"id":{{ v.id }},"options":{{ v.options | json }},"available":{{ v.available }},"price":{{ v.price | money | json }},"priceHtml":{{ price_html | json }},"media":{{ v.featured_media.id | json }}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]</script>
+  <script type="application/ld+json">{{ product | structured_data }}</script>
+</div>
+{% schema %}
+{
+  "name": "Produkt",
+  "settings": [],
+  "blocks": [
+    { "type": "@app" },
+    { "type": "title", "name": "Navn", "limit": 1 },
+    { "type": "price", "name": "Pris", "limit": 1 },
+    { "type": "description", "name": "Beskrivelse", "limit": 1 },
+    { "type": "facts", "name": "Kort fortalt", "limit": 1, "settings": [
+      { "type": "checkbox", "id": "show_material", "label": "Vis materiale", "default": true, "info": "Hentes fra produktets metafelt custom.materiale." },
+      { "type": "text", "id": "text_1", "label": "Linje 1", "default": "Leveres på [levering]" },
+      { "type": "text", "id": "text_2", "label": "Linje 2" },
+      { "type": "checkbox", "id": "show_shipping", "label": "Vis fri fragt", "default": true }
+    ] },
+    { "type": "variants", "name": "Størrelser og varianter", "limit": 1 },
+    { "type": "buy", "name": "Læg i kurv", "limit": 1 },
+    { "type": "assurance", "name": "Tryghed", "settings": [ { "type": "text", "id": "heading", "label": "Overskrift", "default": "Prøv det hjemme i [retur]" }, { "type": "text", "id": "text", "label": "Tekst", "default": "Passer det ikke? Send det ubrugt retur, og få pengene tilbage." } ] },
+    { "type": "related", "name": "Passer godt til", "limit": 1, "settings": [ { "type": "text", "id": "heading", "label": "Overskrift", "default": "Passer godt til" }, { "type": "paragraph", "content": "Shopify vælger produkterne. Du kan styre valget med appen Search & Discovery." } ] },
+    { "type": "size_guide", "name": "Størrelsesguide", "limit": 1, "settings": [
+      { "type": "paragraph", "content": "Vises kun på produkter med en variant, der hedder Størrelse." },
+      { "type": "text", "id": "heading", "label": "Overskrift", "default": "Størrelsesguide til ringe" },
+      { "type": "text", "id": "col_1", "label": "Kolonne 1", "default": "Størrelse" },
+      { "type": "text", "id": "col_2", "label": "Kolonne 2", "default": "Indvendig bredde" },
+      { "type": "textarea", "id": "rows", "label": "Rækker", "default": "52 | 16,6 mm", "info": "Én række pr. linje med | mellem de to kolonner." }
+    ] },
+    { "type": "accordion", "name": "Fold ud-tekst", "settings": [ { "type": "text", "id": "heading", "label": "Overskrift", "default": "Pleje" }, { "type": "richtext", "id": "text", "label": "Tekst", "default": "<p>Hold det tørt.</p>" } ] }
+  ],
+  "enabled_on": { "templates": [ "product" ] }
+}
+{% endschema %}

@@ -1,0 +1,51 @@
+{%- liquid
+  assign col = section.settings.collection
+  if col == blank
+    assign col = collections.all
+  endif
+  assign types = col.products | map: 'type' | uniq
+-%}
+<section class="facilities" data-shop aria-labelledby="shop-{{ section.id }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handle }}"{% endif %}>
+  <div class="shop-head">
+    <h2 class="h-section" style="margin-top:0" id="shop-{{ section.id }}" data-lines>{% render 'lines', text: section.settings.heading %}</h2>
+    {%- if section.settings.text != blank -%}<p data-words>{{ section.settings.text }}</p>{%- endif -%}
+  </div>
+  {%- if col.products.size > 1 -%}
+    <div class="shop-bar">
+      <div class="filters" role="group" aria-label="{{ 'collection.filter_by' | t }}">
+        {%- if section.settings.show_filter and types.size > 1 -%}
+          <button type="button" data-filter="all" aria-pressed="true">{{ 'collection.all' | t }}</button>
+          {%- for type in types -%}{%- if type != blank -%}<button type="button" data-filter="{{ type | handle }}" aria-pressed="false">{{ type }}</button>{%- endif -%}{%- endfor -%}
+        {%- endif -%}
+      </div>
+      <label class="sort">{{ 'collection.sort' | t }} <select data-sort><option value="featured">{{ 'collection.featured' | t }}</option><option value="low">{{ 'collection.low' | t }}</option><option value="high">{{ 'collection.high' | t }}</option></select></label>
+    </div>
+  {%- endif -%}
+  <p class="sr-only" role="status" data-shop-status></p>
+  <div class="products" data-products>
+    {%- for product in col.products limit: section.settings.limit -%}
+      {% render 'product-card', product: product, index: forloop.index0 %}
+    {%- else -%}
+      {% render 'card-placeholders' %}
+    {%- endfor -%}
+  </div>
+  {%- if col.products_count > section.settings.limit -%}
+    <div class="shop-more"><a class="pill solid" href="{{ col.url | default: routes.all_products_collection_url }}">{{ 'collection.see_all' | t }}</a></div>
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Produkter",
+  "class": "s-products",
+  "settings": [
+    { "type": "textarea", "id": "heading", "label": "Overskrift", "default": "Alle\nsmykker" },
+    { "type": "text", "id": "text", "label": "Tekst", "default": "Tryk på et billede for at se størrelser, nærbilleder og detaljer." },
+    { "type": "collection", "id": "collection", "label": "Kollektion", "info": "Uden valg vises alle produkter." },
+    { "type": "range", "id": "limit", "label": "Antal produkter", "min": 4, "max": 48, "step": 4, "default": 12 },
+    { "type": "checkbox", "id": "show_filter", "label": "Vis kategoriknapper", "default": true, "info": "Knapperne laves ud fra produkternes produkttype, fx Ringe eller Halskæder." },
+    { "type": "text", "id": "anchor", "label": "Anker til menulinks", "default": "smykker" }
+  ],
+  "disabled_on": { "groups": [ "header", "footer" ] },
+  "presets": [ { "name": "Produkter" } ]
+}
+{% endschema %}

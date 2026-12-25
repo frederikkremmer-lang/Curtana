@@ -1,0 +1,18 @@
+<section class="inner" style="padding-top:0"><div class="narrow">
+  {%- if section.settings.heading != blank -%}<h2 class="h-section" style="font-size:2rem">{{ section.settings.heading }}</h2>{%- endif -%}
+  {%- if section.settings.text != blank -%}<div class="rte" style="margin-top:1rem">{% render 'tokens', text: section.settings.text %}</div>{%- endif -%}
+  {%- form 'contact', class: 'stack-form' -%}
+    {%- if form.posted_successfully? -%}<p class="note" role="status">{{ 'contact.sent' | t }}</p>{%- endif -%}
+    {%- if form.errors -%}<div class="note bad" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <div class="two">
+      <label class="field"><span>{{ 'contact.name' | t }}</span><input name="contact[name]" autocomplete="name" value="{{ form.name | default: customer.name | escape }}"></label>
+      <label class="field"><span>{{ 'contact.email' | t }}</span><input type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | default: customer.email | escape }}"></label>
+    </div>
+    <label class="field"><span>{{ 'contact.message' | t }}</span><textarea name="contact[body]" rows="6" required>{{ form.body | escape }}</textarea></label>
+    <button type="submit" class="pill solid">{{ 'contact.send' | t }}</button>
+  {%- endform -%}
+</div></section>
+{% schema %}
+{ "name": "Kontaktformular", "settings": [ { "type": "text", "id": "heading", "label": "Overskrift", "default": "Skriv til os" }, { "type": "richtext", "id": "text", "label": "Tekst" } ],
+  "disabled_on": { "groups": [ "header", "footer" ] }, "presets": [ { "name": "Kontaktformular" } ] }
+{% endschema %}

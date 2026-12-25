@@ -1,0 +1,6 @@
+{%- for i in (1..4) -%}
+  <article class="product">
+    <div class="shot">{%- assign ph = 'product-' | append: i -%}{{ ph | placeholder_svg_tag: 'cover-svg' }}</div>
+    <div class="meta"><h3>{{ 'product.example' | t }}</h3></div>
+  </article>
+{%- endfor -%}

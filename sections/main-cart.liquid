@@ -1,0 +1,31 @@
+<div class="inner" data-cart-body data-section="{{ section.id }}" data-item-count="{{ cart.item_count }}" data-label="{{ 'cart.label' | t: count: cart.item_count }}">
+  <h1 class="h-section">{{ section.settings.heading | default: page_title }}</h1>
+  <p class="cart-error" role="alert" data-cart-error hidden></p>
+  {%- if cart.item_count > 0 -%}
+    <form action="{{ routes.cart_url }}" method="post" class="cart-page" style="margin-top:2rem">
+      <div>
+        {% render 'cart-lines', editable: true %}
+        {%- if section.settings.show_note -%}
+          <label class="field" style="margin-top:1rem"><span>{{ section.settings.note_label }}</span><textarea name="note" rows="3">{{ cart.note }}</textarea></label>
+        {%- endif -%}
+        <button type="submit" name="update" class="pill solid cart-update" style="margin-top:1rem">{{ 'cart.update' | t }}</button>
+      </div>
+      <div class="side">
+        {% render 'ship-progress' %}
+        {% render 'cart-sums' %}
+        <button type="submit" name="checkout" class="pill solid">{{ 'cart.checkout' | t }}</button>
+        {%- assign days = 'general.days' | t: count: settings.return_days -%}
+        <p class="calm">{{ 'cart.calm' | t: days: days }}</p>
+      </div>
+    </form>
+  {%- else -%}
+    <div class="empty-note"><p>{{ 'cart.empty' | t }}</p><a class="pill solid" href="{{ routes.all_products_collection_url }}">{{ 'general.back_to_shop' | t }}</a></div>
+  {%- endif -%}
+</div>
+{% schema %}
+{ "name": "Kurv", "settings": [
+  { "type": "text", "id": "heading", "label": "Overskrift", "default": "Din kurv" },
+  { "type": "checkbox", "id": "show_note", "label": "Vis felt til besked", "default": false },
+  { "type": "text", "id": "note_label", "label": "Tekst ved beskedfeltet", "default": "Besked til din ordre" }
+] }
+{% endschema %}

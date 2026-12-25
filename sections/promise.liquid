@@ -1,0 +1,29 @@
+{%- assign s = section.settings -%}
+<section class="stats" aria-labelledby="promise-{{ section.id }}">
+  <div class="promise">
+    <div>
+      <h2 class="h-section" style="margin:0 0 1.5rem" id="promise-{{ section.id }}" data-lines>{% render 'lines', text: s.heading %}</h2>
+      <div class="rte">{% render 'tokens', text: s.text %}</div>
+      {%- if s.button_label != blank -%}
+        <a class="pill light" href="{{ s.button_link | default: routes.all_products_collection_url }}" data-hover='{"x":5}' data-hspring="320,20">{{ s.button_label }}<span data-target>{% render 'icon', name: 'arrow' %}</span></a>
+      {%- endif -%}
+    </div>
+    <p class="huge" data-inview='{"y":40}' data-spring="180,26">{{ s.number | default: settings.return_days }}<small>{{ s.number_text }}</small></p>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Løfte",
+  "class": "section-gap",
+  "settings": [
+    { "type": "textarea", "id": "heading", "label": "Overskrift", "default": "Er du i tvivl?\nPrøv det først" },
+    { "type": "richtext", "id": "text", "label": "Tekst", "default": "<p>Smykker er svære at bedømme på en skærm. Bestil dem hjem, og prøv dem. Er de ikke noget for dig, sender du dem ubrugte retur og får pengene tilbage.</p>" },
+    { "type": "text", "id": "button_label", "label": "Knaptekst", "default": "Find dit smykke" },
+    { "type": "url", "id": "button_link", "label": "Knaplink", "info": "Uden valg går knappen til alle produkter." },
+    { "type": "text", "id": "number", "label": "Stort tal", "info": "Uden tekst vises antal returdage fra temaindstillingerne." },
+    { "type": "text", "id": "number_text", "label": "Tekst under tallet", "default": "dage til at ombestemme dig" }
+  ],
+  "disabled_on": { "groups": [ "header", "footer" ] },
+  "presets": [ { "name": "Løfte" } ]
+}
+{% endschema %}

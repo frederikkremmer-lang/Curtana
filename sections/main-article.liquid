@@ -1,0 +1,11 @@
+<article class="inner"><div class="narrow">
+  <h1 class="h-section">{{ article.title }}</h1>
+  <p style="margin-top:1rem;color:var(--ink-soft)">{{ article.published_at | time_tag: '%d.%m.%Y' }}</p>
+  {%- if article.image -%}<div style="margin-top:2rem;border-radius:var(--radius-card);overflow:hidden">{{ article.image | image_url: width: 1400 | image_tag: loading: 'eager', widths: '500,900,1400', sizes: '(min-width: 768px) 46rem, 92vw', style: 'width:100%;height:auto' }}</div>{%- endif -%}
+  <div class="rte" style="margin-top:2rem">{{ article.content }}</div>
+  <p style="margin-top:2.5rem"><a class="remove" href="{{ blog.url }}">{{ 'blog.back' | t: title: blog.title }}</a></p>
+</div></article>
+<script type="application/ld+json">{{ article | structured_data }}</script>
+{% schema %}
+{ "name": "Blogindlæg", "settings": [] }
+{% endschema %}

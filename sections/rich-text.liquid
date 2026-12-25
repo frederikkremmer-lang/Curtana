@@ -1,0 +1,8 @@
+<section class="inner"><div class="narrow">
+  {%- if section.settings.heading != blank -%}<h2 class="h-section" style="margin-top:0" data-lines>{% render 'lines', text: section.settings.heading %}</h2>{%- endif -%}
+  <div class="rte" style="margin-top:1.5rem">{% render 'tokens', text: section.settings.text %}</div>
+</div></section>
+{% schema %}
+{ "name": "Tekst", "settings": [ { "type": "textarea", "id": "heading", "label": "Overskrift", "default": "Overskrift" }, { "type": "richtext", "id": "text", "label": "Tekst", "default": "<p>Skriv din tekst her.</p>" } ],
+  "disabled_on": { "groups": [ "header", "footer" ] }, "presets": [ { "name": "Tekst" } ] }
+{% endschema %}

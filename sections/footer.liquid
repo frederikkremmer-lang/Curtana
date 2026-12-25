@@ -1,0 +1,55 @@
+{%- assign email = settings.contact_email | default: shop.email -%}
+<footer class="footer" id="contact">
+  {%- if section.settings.heading != blank -%}
+    <div class="cta">
+      <p class="big" style="margin-top:0" data-lines>{% render 'lines', text: section.settings.heading %}</p>
+      {%- if section.settings.button_label != blank -%}
+        <div data-inview='{"y":20}' data-spring="200,24" data-delay="150"><a class="pill light" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" data-hover='{"x":5}' data-hspring="320,20">{{ section.settings.button_label }}<span data-target>{% render 'icon', name: 'arrow' %}</span></a></div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="f-cols three">
+    <div class="f-brand">
+      <div class="brand">{% render 'brand', logo: section.settings.logo %}</div>
+      {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
+      <address>
+        {%- if section.settings.show_email and email != blank -%}<a href="mailto:{{ email }}">{{ email }}</a>{%- endif -%}
+        {%- if section.settings.company != blank -%}<span>{{ section.settings.company | newline_to_br }}</span>{%- endif -%}
+      </address>
+    </div>
+    {%- for block in section.blocks -%}
+      <nav aria-labelledby="f-{{ block.id }}" {{ block.shopify_attributes }}>
+        <h3 id="f-{{ block.id }}">{{ block.settings.heading }}</h3>
+        <ul>
+          {%- if block.type == 'menu' -%}
+            {%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+          {%- else -%}
+            {%- for policy in shop.policies -%}{%- if policy != blank -%}<li><a href="{{ policy.url }}">{{ policy.title }}</a></li>{%- endif -%}{%- endfor -%}
+          {%- endif -%}
+        </ul>
+      </nav>
+    {%- endfor -%}
+  </div>
+  <div class="f-bar"><p>© {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ 'footer.rights' | t }}</p></div>
+</footer>
+{% schema %}
+{
+  "name": "Sidefod",
+  "class": "section-gap",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "textarea", "id": "heading", "label": "Stor tekst", "default": "Forkæl\ndig selv", "info": "Hver linje animeres for sig." },
+    { "type": "text", "id": "button_label", "label": "Knaptekst", "default": "Se smykkerne" },
+    { "type": "url", "id": "button_link", "label": "Knaplink", "info": "Uden valg går knappen til alle produkter." },
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "text", "id": "text", "label": "Kort tekst om butikken", "default": "Smykker til hverdagen, sendt direkte hjem til dig." },
+    { "type": "checkbox", "id": "show_email", "label": "Vis mailadresse", "default": true },
+    { "type": "textarea", "id": "company", "label": "Firmaoplysninger", "info": "Firmanavn, adresse og CVR-nummer. Skal stå på en dansk webshop." }
+  ],
+  "blocks": [
+    { "type": "menu", "name": "Menu", "settings": [ { "type": "text", "id": "heading", "label": "Overskrift", "default": "Hjælp" }, { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" } ] },
+    { "type": "policies", "name": "Butikkens betingelser", "limit": 1, "settings": [ { "type": "text", "id": "heading", "label": "Overskrift", "default": "Betingelser" } ] }
+  ],
+  "enabled_on": { "groups": [ "footer" ] }
+}
+{% endschema %}

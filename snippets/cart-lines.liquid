@@ -1,0 +1,41 @@
+{%- doc -%}
+  Varelinjerne i kurven.
+  @param {boolean} [editable] - Viser talfelter, der også virker uden JavaScript
+{%- enddoc -%}
+<ul class="lines" data-lenis-prevent>
+  {%- for item in cart.items -%}
+    {%- assign title = item.product.title | escape -%}
+    <li data-key="{{ item.key }}">
+      {%- if item.image -%}{{ item.image | image_url: width: 300 | image_tag: loading: 'lazy', widths: '160,300', sizes: '112px', alt: '' }}{%- else -%}<span class="ph"></span>{%- endif -%}
+      <div class="info">
+        <div class="top">
+          <div>
+            <b><a href="{{ item.url }}">{{ item.product.title }}</a></b>
+            {%- unless item.product.has_only_default_variant -%}
+              {%- for option in item.options_with_values -%}<small>{{ option.name }}: {{ option.value }}</small>{%- endfor -%}
+            {%- endunless -%}
+            {%- if item.selling_plan_allocation -%}<small>{{ item.selling_plan_allocation.selling_plan.name }}</small>{%- endif -%}
+            {%- for property in item.properties -%}
+              {%- assign first = property.first | slice: 0 -%}
+              {%- if property.last != blank and first != '_' -%}<small>{{ property.first }}: {{ property.last }}</small>{%- endif -%}
+            {%- endfor -%}
+            {%- for d in item.line_level_discount_allocations -%}<small>{{ d.discount_application.title }}: −{{ d.amount | money }}</small>{%- endfor -%}
+          </div>
+          <span>{% if item.original_line_price > item.final_line_price %}<s>{{ item.original_line_price | money }}</s>{% endif %}{{ item.final_line_price | money }}</span>
+        </div>
+        <div class="top">
+          <div class="qty">
+            <button type="button" data-step="-1" aria-label="{{ 'cart.less' | t: title: title }}">−</button>
+            {%- if editable -%}
+              <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" data-qty aria-label="{{ 'cart.quantity_of' | t: title: title }}">
+            {%- else -%}
+              <span data-qty>{{ item.quantity }}</span>
+            {%- endif -%}
+            <button type="button" data-step="1" aria-label="{{ 'cart.more' | t: title: title }}">+</button>
+          </div>
+          <a class="remove" href="{{ item.url_to_remove }}" data-step="0" aria-label="{{ 'cart.remove_item' | t: title: title }}">{{ 'cart.remove' | t }}</a>
+        </div>
+      </div>
+    </li>
+  {%- endfor -%}
+</ul>

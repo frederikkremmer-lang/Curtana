@@ -1,0 +1,9 @@
+{
+  "type": "footer", "name": "Sidefod",
+  "sections": { "footer": { "type": "footer", "blocks": {
+    "shop": { "type": "menu", "settings": { "heading": "Smykker", "menu": "main-menu" } },
+    "help": { "type": "menu", "settings": { "heading": "Hjælp", "menu": "footer" } },
+    "policies": { "type": "policies", "settings": { "heading": "Betingelser" } }
+  }, "block_order": [ "shop", "help", "policies" ], "settings": { "heading": "Forkæl\ndig selv", "button_label": "Se smykkerne", "text": "Smykker til hverdagen, sendt direkte hjem til dig.", "show_email": true } } },
+  "order": [ "footer" ]
+}

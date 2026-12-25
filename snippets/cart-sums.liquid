@@ -1,0 +1,8 @@
+<div class="sums">
+  {%- if cart.cart_level_discount_applications.size > 0 -%}
+    <div><span>{{ 'cart.items' | t }}</span><span>{{ cart.items_subtotal_price | money }}</span></div>
+    {%- for d in cart.cart_level_discount_applications -%}<div><span>{{ d.title }}</span><span>−{{ d.total_allocated_amount | money }}</span></div>{%- endfor -%}
+  {%- endif -%}
+  <div class="total"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span></div>
+  <p class="sub-note">{{ 'cart.shipping_note' | t }}</p>
+</div>

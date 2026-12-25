@@ -1,0 +1,17 @@
+<ul class="usp" aria-label="{{ 'general.usp' | t }}">
+  {%- for block in section.blocks -%}
+    <li {{ block.shopify_attributes }}>{% render 'icon', name: block.settings.icon %}<span>{% render 'tokens', text: block.settings.text %}</span></li>
+  {%- endfor -%}
+</ul>
+{% schema %}
+{
+  "name": "Fordele øverst",
+  "max_blocks": 3,
+  "blocks": [ { "type": "item", "name": "Fordel", "settings": [
+    { "type": "select", "id": "icon", "label": "Ikon", "default": "check", "options": [ { "value": "truck", "label": "Lastbil" }, { "value": "box", "label": "Pakke" }, { "value": "back", "label": "Retur" }, { "value": "check", "label": "Flueben" }, { "value": "star", "label": "Stjerne" } ] },
+    { "type": "text", "id": "text", "label": "Tekst", "default": "Levering [levering]" }
+  ] } ],
+  "enabled_on": { "groups": [ "header" ] },
+  "presets": [ { "name": "Fordele øverst", "blocks": [ { "type": "item" } ] } ]
+}
+{% endschema %}

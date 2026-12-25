@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {
+        "heading": "Din kurv",
+        "show_note": false
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

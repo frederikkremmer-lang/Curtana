@@ -1,0 +1,90 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title_1": {
+          "type": "title",
+          "settings": {}
+        },
+        "price_2": {
+          "type": "price",
+          "settings": {}
+        },
+        "description_3": {
+          "type": "description",
+          "settings": {}
+        },
+        "facts_4": {
+          "type": "facts",
+          "settings": {
+            "show_material": true,
+            "text_1": "Leveres på [levering]",
+            "show_shipping": true
+          }
+        },
+        "variants_5": {
+          "type": "variants",
+          "settings": {}
+        },
+        "buy_6": {
+          "type": "buy",
+          "settings": {}
+        },
+        "assurance_7": {
+          "type": "assurance",
+          "settings": {
+            "heading": "Prøv det hjemme i [retur]",
+            "text": "Passer det ikke? Send det ubrugt retur, og få pengene tilbage."
+          }
+        },
+        "related_8": {
+          "type": "related",
+          "settings": {
+            "heading": "Passer godt til"
+          }
+        },
+        "size_guide_9": {
+          "type": "size_guide",
+          "settings": {
+            "heading": "Størrelsesguide til ringe",
+            "col_1": "Størrelse",
+            "col_2": "Indvendig bredde",
+            "rows": "52 | 16,6 mm\n54 | 17,2 mm\n57 | 18,1 mm\n59 | 18,8 mm"
+          }
+        },
+        "accordion_10": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Fragt og returnering",
+            "text": "<p>Leveres på [levering]. Fragten koster [fragt] og er gratis fra [fri fragt]. Du har [retur] til at sende det ubrugt retur.</p>"
+          }
+        },
+        "accordion_11": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Pleje",
+            "text": "<p>Hold det tørt, tag det på efter parfume og creme, og opbevar det i en pose.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "title_1",
+        "price_2",
+        "description_3",
+        "facts_4",
+        "variants_5",
+        "buy_6",
+        "assurance_7",
+        "related_8",
+        "size_guide_9",
+        "accordion_10",
+        "accordion_11"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

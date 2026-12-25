@@ -1,0 +1,35 @@
+[
+  { "name": "theme_info", "theme_name": "Curtana", "theme_version": "1.0.0", "theme_author": "Curtana", "theme_documentation_url": "https://github.com/frederikkremmer-lang/Curtana", "theme_support_url": "https://github.com/frederikkremmer-lang/Curtana/issues" },
+  { "name": "Fragt, retur og kontakt", "settings": [
+    { "type": "paragraph", "content": "Skriv tallene her én gang. I temaets tekster kan du bruge [fri fragt], [fragt], [levering], [retur] og [email], så indsættes de automatisk." },
+    { "type": "number", "id": "free_shipping_over", "label": "Fri fragt fra (kr.)", "default": 399, "info": "0 skjuler beskeden om fri fragt i kurven. Selve fragtprisen styres under Indstillinger > Fragt og levering i Shopify, og de to skal passe sammen." },
+    { "type": "text", "id": "shipping_fee", "label": "Fragtpris, som den vises i tekster", "default": "39 kr." },
+    { "type": "text", "id": "delivery_time", "label": "Leveringstid", "default": "7–14 dage" },
+    { "type": "number", "id": "return_days", "label": "Antal dage til returnering", "default": 30 },
+    { "type": "text", "id": "contact_email", "label": "Kontaktmail", "info": "Er feltet tomt, bruges butikkens egen mailadresse." }
+  ] },
+  { "name": "Farver", "settings": [
+    { "type": "color", "id": "color_brand", "label": "Accentfarve", "default": "#a01e3f" },
+    { "type": "color", "id": "color_brand_deep", "label": "Mørk baggrund", "default": "#3a0a18" },
+    { "type": "color", "id": "color_brand_light", "label": "Lys accent", "default": "#f0b9b6" },
+    { "type": "color", "id": "color_background", "label": "Baggrund", "default": "#ffffff" },
+    { "type": "color", "id": "color_surface", "label": "Lys flade", "default": "#f7f3f3" },
+    { "type": "color", "id": "color_ink", "label": "Tekst og knapper", "default": "#1d0a10" },
+    { "type": "color", "id": "color_ink_soft", "label": "Dæmpet tekst", "default": "#6f6468" },
+    { "type": "color", "id": "color_ghost", "label": "Store dæmpede ord", "default": "#e6dadc" },
+    { "type": "color", "id": "color_hairline", "label": "Tynde streger", "default": "#eae1e3" }
+  ] },
+  { "name": "Skrifttype", "settings": [
+    { "type": "checkbox", "id": "use_custom_font", "label": "Brug en anden skrifttype end Onest", "default": false },
+    { "type": "font_picker", "id": "body_font", "label": "Skrifttype", "default": "assistant_n4" }
+  ] },
+  { "name": "Form og bevægelse", "settings": [
+    { "type": "range", "id": "radius_card", "label": "Runde hjørner på kort", "min": 0, "max": 40, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "radius_section", "label": "Runde hjørner på sektioner", "min": 0, "max": 48, "step": 4, "unit": "px", "default": 32 },
+    { "type": "checkbox", "id": "show_loader", "label": "Vis startanimation på forsiden", "default": true, "info": "Vises én gang pr. besøg." },
+    { "type": "checkbox", "id": "smooth_scroll", "label": "Blød rulning", "default": true }
+  ] },
+  { "name": "Deling og ikon", "settings": [
+    { "type": "image_picker", "id": "favicon", "label": "Ikon i browserfanen", "info": "Kvadratisk, mindst 48 x 48 px." }
+  ] }
+]

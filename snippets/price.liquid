@@ -1,0 +1,10 @@
+{%- doc -%}
+  Viser en pris og eventuel førpris.
+  @param {number} price - Pris
+  @param {number} [compare] - Førpris
+  @param {boolean} [varies] - Om produktet har flere priser
+{%- enddoc -%}
+{%- if compare != blank and compare > price -%}
+  <span class="sr-only">{{ 'product.regular_price' | t }}</span><s>{{ compare | money }}</s><span class="sr-only">{{ 'product.sale_price' | t }}</span>
+{%- endif -%}
+{%- if varies -%}{%- assign amount = price | money -%}{{ 'product.from' | t: price: amount }}{%- else -%}{{ price | money }}{%- endif -%}

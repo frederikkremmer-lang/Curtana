@@ -1,0 +1,60 @@
+<!doctype html>
+<html class="js-off" lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }}{% if current_page != 1 %} – {{ 'general.page' | t: page: current_page }}{% endif %}{% unless page_title contains shop.name %} | {{ shop.name }}{% endunless %}</title>
+  {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+  <meta name="theme-color" content="{{ settings.color_brand_deep }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {% if settings.favicon %}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 48, height: 48 }}">{% endif %}
+  {% render 'social-meta' %}
+  <script>document.documentElement.className = 'js';</script>
+  {% unless settings.use_custom_font %}{{ 'onest-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}{% endunless %}
+  {% render 'theme-styles' %}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  <script>
+    window.theme = {
+      smooth: {{ settings.smooth_scroll | json }},
+      cartAdd: {{ routes.cart_add_url | json }},
+      cartChange: {{ routes.cart_change_url | json }},
+      strings: {
+        add: {{ 'product.add' | t | json }},
+        added: {{ 'product.added' | t | json }},
+        soldOut: {{ 'product.sold_out' | t | json }},
+        unavailable: {{ 'product.unavailable' | t | json }},
+        showItem: {{ 'general.show_item' | t | json }},
+        showing: {{ 'collection.showing' | t: count: '[n]' | json }},
+        error: {{ 'cart.error' | t | json }}
+      }
+    };
+  </script>
+  {% if settings.smooth_scroll %}<script src="{{ 'lenis.min.js' | asset_url }}" defer></script>{% endif %}
+  <script src="{{ 'theme.js' | asset_url }}" type="module"></script>
+  {{ content_for_header }}
+</head>
+<body class="t-{{ template.name | handle }}">
+  <a class="skip" href="#MainContent">{{ 'general.skip' | t }}</a>
+  {% render 'icon-sprite' %}
+  {% if settings.show_loader and template.name == 'index' and request.design_mode == false %}
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="brand" id="loader-mark">{% render 'icon', name: 'mark' %}<span>{{ shop.name }}</span></div>
+      <div class="track"><i id="loader-fill"></i></div>
+    </div>
+    <script>
+      try { if (sessionStorage.getItem('curtana-start')) document.getElementById('loader').remove(); } catch (e) {}
+    </script>
+    <noscript><style>.loader{display:none}</style></noscript>
+  {% endif %}
+
+  <div class="frame" id="frame">
+    {% sections 'header-group' %}
+    <main id="MainContent" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+    {% sections 'footer-group' %}
+  </div>
+
+  {% section 'cart-drawer' %}
+</body>
+</html>

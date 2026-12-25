@@ -1,0 +1,65 @@
+{%- liquid
+  assign s = section.settings
+  assign first = section.blocks.first.settings
+  assign ranges = '-3,3|3,-3|-2,4|4,-3' | split: '|'
+-%}
+<section class="trust" data-spotlight aria-label="{{ s.card_heading | escape }}">
+  <div class="badges">
+    <div class="percent" data-inview='{"scale":0.9}' data-spring="220,22"><b>{% render 'tokens', text: s.circle_value %}</b><span>{{ s.circle_text }}</span></div>
+    <article class="badge-card" data-inview='{"y":24}' data-spring="200,26" data-delay="120"><span class="chip" data-spot-no>#01</span><div><h3>{{ s.card_heading }}</h3><p>{{ s.card_text }}</p></div></article>
+  </div>
+  <h2 class="ghost">
+    <span class="row"><span class="gw" data-px="{{ ranges[0] }}"><span class="clip"><span>{{ first.word_1 }}</span></span></span> <span class="gw" data-px="{{ ranges[1] }}"><span class="clip"><span>{{ first.word_2 }}</span></span></span></span>
+    <span class="row"><span class="gw ink" data-px="{{ ranges[2] }}"><span class="clip"><span>{{ first.word_3 }}</span></span></span> <span class="gw" data-px="{{ ranges[3] }}"><span class="clip"><span>{{ first.word_4 }}</span></span></span></span>
+  </h2>
+  <div class="coach"><div data-inview='{"y":60,"scale":0.92}' data-spring="170,26">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign b = block.settings
+        assign product = b.product
+        if product == blank
+          assign n = forloop.index0
+          assign product = collections.all.products[n]
+        endif
+        assign words = b.word_1 | append: '|' | append: b.word_2 | append: '|' | append: b.word_3 | append: '|' | append: b.word_4
+        assign price = product.price | money
+      -%}
+      <figure data-spot data-words-list="{{ words | escape }}"{% unless forloop.first %} hidden{% endunless %} {{ block.shopify_attributes }}>
+        {%- if product.featured_image -%}
+          {{ product.featured_image | image_url: width: 700 | image_tag: class: 'cover', loading: 'lazy' }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'cover-svg' }}
+        {%- endif -%}
+        <figcaption class="glass-cap"><b>{{ product.title | default: 'Vælg et produkt' }}</b>{% if product.url %}<a class="linkish" href="{{ product.url }}">{{ 'product.see_price' | t: price: price }}</a>{% endif %}</figcaption>
+      </figure>
+    {%- endfor -%}
+  </div></div>
+  {%- if section.blocks.size > 1 -%}
+    <div class="controls">
+      <button type="button" class="arrow-btn" data-prev aria-label="{{ 'general.arrow_prev' | t }}" data-hover='{"scale":1.15}' data-hspring="320,18"><span data-target>{% render 'icon', name: 'arrow', class: 'flip' %}</span></button>
+      <div class="dots" data-dots></div>
+      <button type="button" class="arrow-btn solid" data-next aria-label="{{ 'general.arrow_next' | t }}" data-hover='{"scale":1.15}' data-hspring="320,18"><span data-target>{% render 'icon', name: 'arrow' %}</span></button>
+    </div>
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Smykker i fokus",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "circle_value", "label": "Cirkel: stor tekst", "default": "[retur]" },
+    { "type": "text", "id": "circle_text", "label": "Cirkel: lille tekst", "default": "til at sende det retur" },
+    { "type": "text", "id": "card_heading", "label": "Kort: overskrift", "default": "Start her" },
+    { "type": "textarea", "id": "card_text", "label": "Kort: tekst", "default": "Tre smykker at begynde med: et til hånden, et til halsen og et til ørerne." }
+  ],
+  "blocks": [ { "type": "spot", "name": "Smykke", "settings": [
+    { "type": "product", "id": "product", "label": "Produkt", "info": "Uden valg bruges et af butikkens første produkter." },
+    { "type": "text", "id": "word_1", "label": "Ord 1", "default": "Én" },
+    { "type": "text", "id": "word_2", "label": "Ord 2", "default": "Ring" },
+    { "type": "text", "id": "word_3", "label": "Ord 3", "default": "Gør" },
+    { "type": "text", "id": "word_4", "label": "Ord 4", "default": "Meget" }
+  ] } ],
+  "disabled_on": { "groups": [ "header", "footer" ] },
+  "presets": [ { "name": "Smykker i fokus", "blocks": [ { "type": "spot" }, { "type": "spot" } ] } ]
+}
+{% endschema %}

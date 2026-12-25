@@ -1,0 +1,78 @@
+{%- liquid
+  assign over = false
+  if section.settings.over_hero and template.name == 'index'
+    assign over = true
+  endif
+  assign menu = section.settings.menu
+  assign big_menu = section.settings.big_menu | default: menu
+-%}
+<header class="header-wrap{% if over %} over{% endif %}" data-header>
+  <div class="site-header">
+    <nav aria-label="{{ 'general.main_menu' | t }}">
+      {%- for link in menu.links limit: 5 -%}
+        <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- endfor -%}
+    </nav>
+    <a class="brand" href="{{ routes.root_url }}">{% render 'brand', logo: section.settings.logo %}</a>
+    <div class="head-right">
+      {% render 'cart-button' %}
+      <button type="button" class="round glass" data-open="menu" aria-label="{{ 'general.open_menu' | t }}" aria-haspopup="dialog"><span class="bars"><i></i><i></i></span></button>
+    </div>
+  </div>
+  <noscript><nav class="usp" aria-label="{{ 'general.menu' | t }}">{% for link in big_menu.links %}<a href="{{ link.url }}">{{ link.title }}</a>{% endfor %}</nav></noscript>
+</header>
+
+<div class="mini" id="mini" inert>
+  <a class="brand" href="{{ routes.root_url }}" aria-label="{{ 'general.to_top' | t: shop: shop.name | escape }}">{% render 'brand', logo: section.settings.logo %}</a>
+  <nav aria-label="{{ 'general.shortcuts' | t }}">
+    {%- for link in menu.links limit: 5 -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+  </nav>
+  <div class="right">
+    {% render 'cart-button' %}
+    <button type="button" class="round glass" data-open="menu" aria-label="{{ 'general.open_menu' | t }}" aria-haspopup="dialog"><span class="bars"><i></i><i></i></span></button>
+  </div>
+</div>
+
+<template id="menu-template">
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="{{ 'general.menu' | t }}" style="visibility:hidden" inert>
+    <div class="menu-bg" data-bg></div>
+    <div class="menu-panel" data-panel data-lenis-prevent>
+      <div class="menu-top">
+        <div class="brand">{% render 'brand', logo: section.settings.logo %}</div>
+        <button type="button" class="round glass" data-close data-focus aria-label="{{ 'general.close_menu' | t }}" data-hover='{"rotate":90}' data-hspring="300,18"><span data-target>{% render 'icon', name: 'x' %}</span></button>
+      </div>
+      <nav class="links" aria-label="{{ 'general.menu' | t }}">
+        {%- for link in big_menu.links -%}
+          <div data-menu-link>
+            <a href="{{ link.url }}">{{ link.title }}</a>
+            {%- if link.links.size > 0 -%}
+              <ul>{% for child in link.links %}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{% endfor %}</ul>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </nav>
+      <div class="menu-bottom">
+        <a href="{{ routes.cart_url }}" class="pill light" data-open="cart" data-hover='{"x":5}' data-hspring="320,20">{{ section.settings.cart_label }}<span data-target>{% render 'icon', name: 'arrow' %}</span></a>
+        <nav aria-label="{{ 'general.help' | t }}">
+          <a href="{{ routes.search_url }}">{{ 'general.search' | t }}</a>
+          {%- if shop.customer_accounts_enabled -%}<a href="{{ routes.account_url }}">{{ 'general.account' | t }}</a>{%- endif -%}
+          {%- for link in section.settings.small_menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+        </nav>
+      </div>
+    </div>
+  </div>
+</template>
+{% schema %}
+{
+  "name": "Sidehoved og menu",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Uden logo vises diamanten og butiksnavnet. Brug et lyst logo, da baggrunden er mørk." },
+    { "type": "link_list", "id": "menu", "label": "Menu i sidehovedet", "default": "main-menu" },
+    { "type": "link_list", "id": "big_menu", "label": "Stor menu", "info": "Åbnes med menuknappen. Uden valg bruges menuen ovenfor." },
+    { "type": "link_list", "id": "small_menu", "label": "Små links nederst i den store menu", "default": "footer" },
+    { "type": "text", "id": "cart_label", "label": "Kurvknap i den store menu", "default": "Se din kurv" },
+    { "type": "checkbox", "id": "over_hero", "label": "Læg sidehovedet oven på forsidebilledet", "default": true }
+  ],
+  "enabled_on": { "groups": [ "header" ] }
+}
+{% endschema %}

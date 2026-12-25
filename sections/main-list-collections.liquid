@@ -1,0 +1,17 @@
+<div class="inner programs" style="background:none">
+  <h1 class="h-section">{{ 'collection.title' | t }}</h1>
+  {%- paginate collections by 24 -%}
+    <ul class="tiles">
+      {%- for col in collections -%}
+        <li><a href="{{ col.url }}"><div class="tile">
+          {%- if col.featured_image -%}{{ col.featured_image | image_url: width: 900 | image_tag: class: 'cover', loading: 'lazy', widths: '300,450,700,900', sizes: '(min-width: 768px) 24vw, 48vw', alt: '' }}{%- else -%}{{ 'collection-1' | placeholder_svg_tag: 'cover-svg' }}{%- endif -%}
+          <div class="glass-cap"><b>{{ col.title }}</b><span>{{ 'collection.count' | t: count: col.products_count }}</span></div>
+        </div></a></li>
+      {%- endfor -%}
+    </ul>
+    {% render 'pagination', paginate: paginate %}
+  {%- endpaginate -%}
+</div>
+{% schema %}
+{ "name": "Alle kollektioner", "settings": [] }
+{% endschema %}

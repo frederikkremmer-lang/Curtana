@@ -1,0 +1,12 @@
+{
+  "type": "header", "name": "Sidehoved",
+  "sections": {
+    "usp": { "type": "usp-bar", "blocks": {
+      "a": { "type": "item", "settings": { "icon": "truck", "text": "Fri fragt over [fri fragt]" } },
+      "b": { "type": "item", "settings": { "icon": "box", "text": "Levering [levering]" } },
+      "c": { "type": "item", "settings": { "icon": "back", "text": "[retur] returret" } }
+    }, "block_order": [ "a", "b", "c" ], "settings": {} },
+    "header": { "type": "header", "settings": { "menu": "main-menu", "small_menu": "footer", "cart_label": "Se din kurv", "over_hero": true } }
+  },
+  "order": [ "usp", "header" ]
+}
