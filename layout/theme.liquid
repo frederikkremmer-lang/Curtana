@@ -38,7 +38,7 @@
   {% render 'icon-sprite' %}
   {% if settings.show_loader and template.name == 'index' and request.design_mode == false %}
     <div class="loader" id="loader" aria-hidden="true">
-      <div class="brand" id="loader-mark">{% render 'icon', name: 'mark' %}<span>{{ shop.name }}</span></div>
+      <div class="brand" id="loader-mark">{% render 'logo' %}</div>
       <div class="track"><i id="loader-fill"></i></div>
     </div>
     <script>

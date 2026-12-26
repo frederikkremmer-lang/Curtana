@@ -1,9 +1,9 @@
 {%- doc -%}
-  Butikkens logo eller navn.
-  @param {image} [logo] - Logo. Uden logo vises ikon og butiksnavn.
+  Butikkens logo.
+  @param {image} [logo] - Logo. Uden valgt billede vises Curtanas logo.
 {%- enddoc -%}
 {%- if logo -%}
   {{ logo | image_url: height: 96 | image_tag: loading: 'eager', alt: shop.name }}
 {%- else -%}
-  {% render 'icon', name: 'mark' %}<span>{{ shop.name }}</span>
+  {% render 'logo' %}
 {%- endif -%}
