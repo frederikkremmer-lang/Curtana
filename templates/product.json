@@ -66,6 +66,12 @@
             "heading": "Pleje",
             "text": "<p>Hold det tørt, tag det på efter parfume og creme, og opbevar det i en pose.</p>"
           }
+        },
+        "producer_12": {
+          "type": "producer",
+          "settings": {
+            "heading": "Producent og sikkerhed"
+          }
         }
       },
       "block_order": [
@@ -79,7 +85,8 @@
         "related_8",
         "size_guide_9",
         "accordion_10",
-        "accordion_11"
+        "accordion_11",
+        "producer_12"
       ],
       "settings": {}
     }

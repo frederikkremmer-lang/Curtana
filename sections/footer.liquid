@@ -30,7 +30,11 @@
       </nav>
     {%- endfor -%}
   </div>
-  <div class="f-bar"><p>© {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ 'footer.rights' | t }}</p></div>
+  <div class="f-bar">
+    {%- assign withdraw_page = pages['fortryd-aftale'] -%}
+    {%- if withdraw_page != blank -%}<a class="f-withdraw" href="{{ withdraw_page.url }}">{{ 'withdraw.link' | t }}</a>{%- endif -%}
+    <p>© {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ 'footer.rights' | t }}</p>
+  </div>
 </footer>
 {% schema %}
 {

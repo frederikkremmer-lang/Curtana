@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-withdraw",
+      "settings": {
+        "text": "<p>Du kan fortryde dit køb i 14 dage, efter du har modtaget varen. Du behøver ikke give en grund.</p>"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

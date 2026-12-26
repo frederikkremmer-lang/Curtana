@@ -113,6 +113,21 @@
                 </tbody></table>
               </details>
             {%- endif -%}
+          {%- when 'producer' -%}
+            {%- liquid
+              assign maker = product.metafields.custom.producent.value
+              assign eu_contact = product.metafields.custom.eu_ansvarlig.value
+              assign warnings = product.metafields.custom.advarsler.value
+              assign skus = product.variants | map: 'sku' | compact | uniq | join: ', '
+            -%}
+            {%- if maker != blank or eu_contact != blank or warnings != blank -%}
+              <details class="acc" open {{ block.shopify_attributes }}><summary>{{ b.heading }}{% render 'icon', name: 'plus' %}</summary><div class="rte">
+                {%- if maker != blank -%}<p><strong>{{ 'producer.maker' | t }}</strong><br>{{ maker | escape | newline_to_br }}</p>{%- endif -%}
+                {%- if eu_contact != blank -%}<p><strong>{{ 'producer.eu' | t }}</strong><br>{{ eu_contact | escape | newline_to_br }}</p>{%- endif -%}
+                {%- if skus != blank -%}<p><strong>{{ 'producer.sku' | t }}</strong><br>{{ skus | escape }}</p>{%- endif -%}
+                {%- if warnings != blank -%}<p><strong>{{ 'producer.warnings' | t }}</strong><br>{{ warnings | escape | newline_to_br }}</p>{%- endif -%}
+              </div></details>
+            {%- endif -%}
           {%- when 'accordion' -%}
             <details class="acc" {{ block.shopify_attributes }}><summary>{{ b.heading }}{% render 'icon', name: 'plus' %}</summary><div class="rte">{% render 'tokens', text: b.text %}</div></details>
         {%- endcase -%}
@@ -154,6 +169,10 @@
       { "type": "text", "id": "col_1", "label": "Kolonne 1", "default": "Størrelse" },
       { "type": "text", "id": "col_2", "label": "Kolonne 2", "default": "Indvendig bredde" },
       { "type": "textarea", "id": "rows", "label": "Rækker", "default": "52 | 16,6 mm", "info": "Én række pr. linje med | mellem de to kolonner." }
+    ] },
+    { "type": "producer", "name": "Producent og sikkerhed", "limit": 1, "settings": [
+      { "type": "paragraph", "content": "Udfyldes på hvert produkt under Metafelter: Producent, Ansvarlig i EU og Advarsler. Vises kun, når mindst ét af felterne er udfyldt." },
+      { "type": "text", "id": "heading", "label": "Overskrift", "default": "Producent og sikkerhed" }
     ] },
     { "type": "accordion", "name": "Fold ud-tekst", "settings": [ { "type": "text", "id": "heading", "label": "Overskrift", "default": "Pleje" }, { "type": "richtext", "id": "text", "label": "Tekst", "default": "<p>Hold det tørt.</p>" } ] }
   ],

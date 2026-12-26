@@ -1,0 +1,25 @@
+<section class="inner"><div class="narrow">
+  <h1 class="h-section">{{ page.title }}</h1>
+  {%- if section.settings.text != blank -%}<div class="rte" style="margin-top:2rem">{% render 'tokens', text: section.settings.text %}</div>{%- endif -%}
+  {%- if page.content != blank -%}<div class="rte" style="margin-top:1rem">{{ page.content }}</div>{%- endif -%}
+  {%- if request.design_mode -%}<p class="note" style="margin-top:1.5rem">{{ 'withdraw.owner_note' | t }}</p>{%- endif -%}
+  {%- form 'contact', id: 'withdraw-form', class: 'stack-form' -%}
+    {%- if form.posted_successfully? -%}
+      <p class="note" role="status">{{ 'withdraw.sent' | t }}</p>
+    {%- else -%}
+      {%- if form.errors -%}<div class="note bad" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <input type="hidden" name="contact[Emne]" value="{{ 'withdraw.subject' | t | escape }}">
+      <div class="two">
+        <label class="field"><span>{{ 'contact.name' | t }}</span><input name="contact[name]" autocomplete="name" required value="{{ form.name | default: customer.name | escape }}"></label>
+        <label class="field"><span>{{ 'withdraw.order' | t }}</span><input name="contact[Ordrenummer]" autocomplete="off" spellcheck="false" required></label>
+      </div>
+      <label class="field"><span>{{ 'withdraw.email' | t }}</span><input type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | default: customer.email | escape }}"></label>
+      <label class="field"><span>{{ 'withdraw.items' | t }}</span><textarea name="contact[body]" rows="3">{{ form.body | escape }}</textarea></label>
+      <button type="submit" class="pill solid">{{ 'withdraw.confirm' | t }}</button>
+    {%- endif -%}
+  {%- endform -%}
+</div></section>
+{% schema %}
+{ "name": "Fortryd aftale", "settings": [ { "type": "richtext", "id": "text", "label": "Tekst", "default": "<p>Du kan fortryde dit køb i 14 dage, efter du har modtaget varen. Du behøver ikke give en grund.</p>" } ],
+  "enabled_on": { "templates": [ "page" ] } }
+{% endschema %}
