@@ -26,7 +26,7 @@
           {%- else -%}
             {{ 'collection-1' | placeholder_svg_tag: 'cover-svg' }}
           {%- endif -%}
-          <div class="glass-cap"><b>{{ title }}</b>{% if col.products_count > 0 %}<span>{{ 'collection.count' | t: count: col.products_count }}</span>{% endif %}</div>
+          <div class="glass-cap"><b>{{ title }}</b>{% assign amount = col.products_count | plus: 0 %}{% if amount > 0 %}<span>{{ 'collection.count' | t: count: amount }}</span>{% endif %}</div>
         </div></a>
       </li>
     {%- endfor -%}
