@@ -5,11 +5,12 @@
       "settings": {
         "heading": "Smyk hverdagen",
         "title_scale": 100,
-        "tagline": "Smykker, du\nfår brugt",
-        "button_label": "Se smykkerne",
-        "show_products": true,
-        "card_value": "[fri fragt]",
-        "card_text": "Køb for mere, og fragten er gratis"
+        "tagline": "Vi åbner\nsnart",
+        "button_label": "Læs om Curtana",
+        "show_products": false,
+        "card_value": "",
+        "card_text": "Køb for mere, og fragten er gratis",
+        "button_link": "shopify://pages/om-os"
       }
     },
     "categories": {
@@ -51,7 +52,7 @@
         "category_4"
       ],
       "settings": {
-        "heading": "Find det,\ndu leder efter",
+        "heading": "Kategorier,\nder er på vej",
         "anchor": "kategorier"
       }
     },
@@ -63,7 +64,8 @@
         "limit": 12,
         "show_filter": true,
         "anchor": "smykker"
-      }
+      },
+      "disabled": true
     },
     "spotlight": {
       "type": "spotlight",
@@ -106,7 +108,8 @@
         "circle_text": "til at fortryde dit køb",
         "card_heading": "Start her",
         "card_text": "Tre smykker at begynde med: et til hånden, et til halsen og et til ørerne."
-      }
+      },
+      "disabled": true
     },
     "steps": {
       "type": "steps",
@@ -149,7 +152,8 @@
       "settings": {
         "heading": "Sådan handler du",
         "anchor": "saadan-handler-du"
-      }
+      },
+      "disabled": true
     },
     "promise": {
       "type": "promise",
@@ -158,7 +162,8 @@
         "text": "<p>Smykker er svære at bedømme på en skærm. Bestil dem hjem, og prøv dem. Er de ikke noget for dig, sender du dem retur og får pengene tilbage.</p>",
         "button_label": "Find dit smykke",
         "number_text": "dage til at ombestemme dig"
-      }
+      },
+      "disabled": true
     },
     "reviews": {
       "type": "reviews",
@@ -174,14 +179,16 @@
           "settings": {
             "question": "Hvor lang er leveringstiden?",
             "answer": "<p>Du har din pakke på [levering]. Den sendes direkte fra vores leverandører, så smykker fra forskellige leverandører kan komme i hver sin pakke.</p>"
-          }
+          },
+          "disabled": true
         },
         "question_2": {
           "type": "question",
           "settings": {
             "question": "Hvad koster fragten?",
             "answer": "<p>Fragten koster [fragt] og er gratis, når du køber for [fri fragt] eller mere.</p>"
-          }
+          },
+          "disabled": true
         },
         "question_3": {
           "type": "question",
@@ -202,21 +209,24 @@
           "settings": {
             "question": "Er det ægte guld og diamanter?",
             "answer": "<p>Nej. Det er modesmykker i belagt metal med krystal, glas eller glasperler. Under hvert smykke står der, hvad det er lavet af.</p>"
-          }
+          },
+          "disabled": true
         },
         "question_6": {
           "type": "question",
           "settings": {
             "question": "Hvordan finder jeg min ringstørrelse?",
             "answer": "<p>Mål den indvendige bredde på en ring, du allerede bruger. Find så målet i størrelsesguiden, som ligger ved alle ringe.</p>"
-          }
+          },
+          "disabled": true
         },
         "question_7": {
           "type": "question",
           "settings": {
             "question": "Hvordan passer jeg på mine smykker?",
             "answer": "<p>Hold dem tørre, tag dem på efter parfume og creme, og læg dem i en pose, når du tager dem af.</p>"
-          }
+          },
+          "disabled": true
         }
       },
       "block_order": [
@@ -232,10 +242,18 @@
         "heading": "Godt\nat vide",
         "anchor": "hjaelp"
       }
+    },
+    "opening": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Butikken\nåbner snart",
+        "text": "<p>Curtana er en ny dansk webshop med smykker og accessories. Vi er ved at udvælge de første varer, og du kan ikke købe noget endnu.</p><p>Har du et spørgsmål? Skriv til [email].</p>"
+      }
     }
   },
   "order": [
     "hero",
+    "opening",
     "categories",
     "products",
     "spotlight",
