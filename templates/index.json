@@ -103,7 +103,7 @@
       ],
       "settings": {
         "circle_value": "[retur]",
-        "circle_text": "til at sende det retur",
+        "circle_text": "til at fortryde dit køb",
         "card_heading": "Start her",
         "card_text": "Tre smykker at begynde med: et til hånden, et til halsen og et til ørerne."
       }
@@ -136,7 +136,7 @@
           "type": "step",
           "settings": {
             "heading": "Prøv det hjemme",
-            "text": "Passer det ikke? Du har [retur] til at sende det retur."
+            "text": "Passer det ikke? Du har [retur] til at fortryde købet."
           }
         }
       },
@@ -155,7 +155,7 @@
       "type": "promise",
       "settings": {
         "heading": "Er du i tvivl?\nPrøv det først",
-        "text": "<p>Smykker er svære at bedømme på en skærm. Bestil dem hjem, og prøv dem. Er de ikke noget for dig, sender du dem ubrugte retur og får pengene tilbage.</p>",
+        "text": "<p>Smykker er svære at bedømme på en skærm. Bestil dem hjem, og prøv dem. Er de ikke noget for dig, sender du dem retur og får pengene tilbage.</p>",
         "button_label": "Find dit smykke",
         "number_text": "dage til at ombestemme dig"
       }
@@ -187,7 +187,7 @@
           "type": "question",
           "settings": {
             "question": "Kan jeg sende det retur?",
-            "answer": "<p>Ja. Du har [retur], fra du får pakken, til at sende ubrugte smykker retur. Skriv først til [email], så fortæller vi, hvor du skal sende det hen.</p>"
+            "answer": "<p>Ja. Du har [retur], fra du får pakken, til at fortryde købet. Brug siden “Fortryd aftale”, som du finder nederst på siden. Derefter har du 14 dage til at sende smykket retur.</p>"
           }
         },
         "question_4": {

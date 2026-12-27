@@ -35,7 +35,7 @@
           "type": "assurance",
           "settings": {
             "heading": "Prøv det hjemme i [retur]",
-            "text": "Passer det ikke? Send det ubrugt retur, og få pengene tilbage."
+            "text": "Passer det ikke? Fortryd købet, send det retur, og få pengene tilbage."
           }
         },
         "related_8": {
@@ -57,7 +57,7 @@
           "type": "accordion",
           "settings": {
             "heading": "Fragt og returnering",
-            "text": "<p>Leveres på [levering]. Fragten koster [fragt] og er gratis fra [fri fragt]. Du har [retur] til at sende det ubrugt retur.</p>"
+            "text": "<p>Leveres på [levering]. Fragten koster [fragt] og er gratis fra [fri fragt]. Du har [retur] til at fortryde købet, fra du får pakken.</p>"
           }
         },
         "accordion_11": {
