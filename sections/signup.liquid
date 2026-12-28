@@ -1,0 +1,45 @@
+{%- liquid
+  assign s = section.settings
+  assign form_id = 'signup-' | append: section.id
+-%}
+<section class="stats" aria-labelledby="signup-title-{{ section.id }}"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %}>
+  <div class="signup">
+    <div>
+      <h2 class="h-section" id="signup-title-{{ section.id }}" data-lines>{% render 'lines', text: s.heading %}</h2>
+      <div class="rte">{% render 'tokens', text: s.text %}</div>
+    </div>
+    <div>
+      {%- form 'customer', id: form_id, class: 'signup-form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="note" role="status">{{ s.success }}</p>
+        {%- else -%}
+          {%- if form.errors -%}<div class="note bad" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+          <input type="hidden" name="contact[tags]" value="{{ s.tag | escape }}">
+          <label class="field" for="{{ form_id }}-email"><span>{{ 'contact.email' | t }}</span></label>
+          <div class="signup-row">
+            <input id="{{ form_id }}-email" type="email" name="contact[email]" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="{{ form_id }}-consent" value="{{ form.email | default: customer.email | escape }}">
+            <button type="submit" class="pill light">{{ s.button_label }}</button>
+          </div>
+          <div class="signup-consent rte" id="{{ form_id }}-consent">{% render 'tokens', text: s.consent %}{% if shop.privacy_policy.url != blank %}<p><a href="{{ shop.privacy_policy.url }}">{{ shop.privacy_policy.title }}</a></p>{% endif %}</div>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Skriv dig op",
+  "class": "section-gap",
+  "settings": [
+    { "type": "textarea", "id": "heading", "label": "Overskrift", "default": "Få besked,\nnår vi åbner" },
+    { "type": "richtext", "id": "text", "label": "Tekst", "default": "<p>Skriv din mail, så hører du fra os, når butikken er klar.</p>" },
+    { "type": "text", "id": "button_label", "label": "Knaptekst", "default": "Skriv mig op" },
+    { "type": "richtext", "id": "consent", "label": "Samtykke", "default": "<p>Når du skriver dig op, siger du ja til at få mails fra Curtana om åbningen og om vores smykker og accessories. Du kan altid afmelde dig gratis i hver mail.</p>", "info": "Skal fortælle, hvem der skriver, hvad mails handler om, og at man kan afmelde sig." },
+    { "type": "text", "id": "success", "label": "Besked efter tilmelding", "default": "Tak. Du får en mail, når butikken åbner." },
+    { "type": "text", "id": "tag", "label": "Mærke på kunden i Shopify", "default": "aabningsliste", "info": "Så kan du finde dem på listen under Kunder." },
+    { "type": "text", "id": "anchor", "label": "Anker til menulinks", "default": "faa-besked" }
+  ],
+  "disabled_on": { "groups": [ "header", "footer" ] },
+  "presets": [ { "name": "Skriv dig op" } ]
+}
+{% endschema %}

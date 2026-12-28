@@ -6,11 +6,11 @@
         "heading": "Smyk hverdagen",
         "title_scale": 100,
         "tagline": "Vi åbner\nsnart",
-        "button_label": "Læs om Curtana",
+        "button_label": "Få besked",
         "show_products": false,
         "card_value": "",
         "card_text": "Køb for mere, og fragten er gratis",
-        "button_link": "shopify://pages/om-os"
+        "button_link": "/#faa-besked"
       }
     },
     "categories": {
@@ -243,17 +243,29 @@
         "anchor": "hjaelp"
       }
     },
-    "opening": {
-      "type": "rich-text",
+    "story": {
+      "type": "story",
       "settings": {
-        "heading": "Butikken\nåbner snart",
-        "text": "<p>Curtana er en ny dansk webshop med smykker og accessories. Vi er ved at udvælge de første varer, og du kan ikke købe noget endnu.</p><p>Har du et spørgsmål? Skriv til [email].</p>"
+        "heading": "Noget smukt behøver\nikke være stort",
+        "text": "<p>Da smeden prøvede klingen mod en marmorblok, knækkede den. Han kasserede den ikke. Han smedede den om, kortere end før.</p><p>Det blev Holger Danskes sværd: Curtana, den korte. Derfra har vi navnet.</p>",
+        "button_label": "Læs om Curtana",
+        "button_link": "shopify://pages/om-os",
+        "anchor": "historien"
+      }
+    },
+    "signup": {
+      "type": "signup",
+      "settings": {
+        "heading": "Få besked,\nnår vi åbner",
+        "text": "<p>Vi er ved at udvælge de første varer, og du kan ikke købe noget endnu. Skriv din mail, så hører du fra os, når butikken er klar.</p>",
+        "anchor": "faa-besked"
       }
     }
   },
   "order": [
     "hero",
-    "opening",
+    "story",
+    "signup",
     "categories",
     "products",
     "spotlight",

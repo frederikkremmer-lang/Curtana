@@ -10,7 +10,10 @@
     {%- if s.image -%}
       {{ s.image | image_url: width: 2400 | image_tag: class: 'cover', loading: 'eager', fetchpriority: 'high', widths: '800,1200,1800,2400', sizes: '(max-width: 640px) 220vw, 100vw' }}
     {%- else -%}
-      <img class="cover" src="{{ 'curtana-hero.jpg' | asset_url }}" alt="Ring med klare sten på dybrødt fløjl" width="2400" height="1600" fetchpriority="high">
+      <picture>
+        <source media="(max-aspect-ratio: 3/4)" srcset="{{ 'curtana-svaerd-mobil.jpg' | asset_url }}" width="1000" height="2200">
+        <img class="cover" src="{{ 'curtana-svaerd.jpg' | asset_url }}" alt="Et kort sværd med lige afskåret klinge på bordeaux fløjl" width="2400" height="1800" fetchpriority="high">
+      </picture>
     {%- endif -%}
   </div></div>
   <div class="title-wrap"><h1 class="hero-title" id="hero-title-{{ section.id }}" data-hero-title>{{ s.heading }}</h1></div>

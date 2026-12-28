@@ -7,7 +7,7 @@
   {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
   <meta name="theme-color" content="{{ settings.color_brand_deep }}">
   <link rel="canonical" href="{{ canonical_url }}">
-  {% if settings.favicon %}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 48, height: 48 }}">{% endif %}
+  {% if settings.favicon %}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 48, height: 48 }}">{% else %}<link rel="icon" type="image/svg+xml" href="{{ 'curtana-ikon.svg' | asset_url }}">{% endif %}
   {% render 'social-meta' %}
   <script>document.documentElement.className = 'js';</script>
   {% unless settings.use_custom_font %}{{ 'onest-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}{% endunless %}

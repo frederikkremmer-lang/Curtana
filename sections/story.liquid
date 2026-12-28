@@ -1,0 +1,32 @@
+{%- assign s = section.settings -%}
+<section class="story" aria-labelledby="story-{{ section.id }}"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %}>
+  <div class="story-pic" data-inview='{"y":40}' data-spring="180,26">
+    {%- if s.image -%}
+      {{ s.image | image_url: width: 1200 | image_tag: class: 'cover', loading: 'lazy', widths: '400,700,1000,1200', sizes: '(min-width: 768px) 42vw, 92vw' }}
+    {%- else -%}
+      <img class="cover" loading="lazy" src="{{ 'curtana-klinge.jpg' | asset_url }}" alt="Sværdets klinge, der er skåret lige af for enden" width="1000" height="1250">
+    {%- endif -%}
+  </div>
+  <div class="story-text">
+    <h2 class="h-section" id="story-{{ section.id }}" data-lines>{% render 'lines', text: s.heading %}</h2>
+    <div class="rte">{% render 'tokens', text: s.text %}</div>
+    {%- if s.button_label != blank and s.button_link != blank -%}
+      <a class="pill solid" href="{{ s.button_link }}" data-hover='{"x":5}' data-hspring="320,20">{{ s.button_label }}<span data-target>{% render 'icon', name: 'arrow' %}</span></a>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Historien",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Billede", "info": "Uden valg vises billedet af det korte sværd." },
+    { "type": "textarea", "id": "heading", "label": "Overskrift", "default": "Noget smukt behøver\nikke være stort" },
+    { "type": "richtext", "id": "text", "label": "Tekst", "default": "<p>Fortæl kort, hvor navnet kommer fra.</p>" },
+    { "type": "text", "id": "button_label", "label": "Knaptekst", "default": "Læs hele historien" },
+    { "type": "url", "id": "button_link", "label": "Knaplink" },
+    { "type": "text", "id": "anchor", "label": "Anker til menulinks", "default": "historien" }
+  ],
+  "disabled_on": { "groups": [ "header", "footer" ] },
+  "presets": [ { "name": "Historien" } ]
+}
+{% endschema %}
