@@ -526,6 +526,10 @@ main:focus{outline:none}
 .brand img{width:auto;max-height:2rem}
 .brand svg.logo{width:auto;height:1.75rem;aspect-ratio:436/70;-webkit-mask-image:linear-gradient(#000 45%,rgba(0,0,0,.65));mask-image:linear-gradient(#000 45%,rgba(0,0,0,.65))}
 .loader .brand svg.logo{height:2.75rem}
+@media (max-width:639px){
+  .site-header .brand{flex:none}
+  .site-header .brand svg.logo{height:1.3rem}
+}
 .frame:has(.header-wrap.over) main > .shopify-section:first-child .hero{padding-top:4rem}
 .frame:not(:has(main > .shopify-section:first-child .hero)) .header-wrap.over{height:auto}
 .frame:not(:has(main > .shopify-section:first-child .hero)) .header-wrap.over .site-header{position:static;background:var(--brand-deep);padding-bottom:1.25rem}
