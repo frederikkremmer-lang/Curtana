@@ -6,5 +6,5 @@
   assign free = settings.free_shipping_over | times: 100 | money_without_trailing_zeros
   assign days = 'general.days' | t: count: settings.return_days
   assign email = settings.contact_email | default: shop.email
-  echo text | replace: '[fri fragt]', free | replace: '[fragt]', settings.shipping_fee | replace: '[levering]', settings.delivery_time | replace: '[retur]', days | replace: '[email]', email
+  echo text | replace: '[fri fragt]', free | replace: '[fragt]', settings.shipping_fee | replace: '[levering]', settings.delivery_time | replace: '[retur]', days | replace: '[email]', email | replace: '[erhvervsmail]', settings.business_email
 -%}
