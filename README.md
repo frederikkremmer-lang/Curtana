@@ -22,3 +22,19 @@ Et færdigt Online Store 2.0-tema. Der er ikke noget, der skal bygges først.
 ## Andres arbejde
 
 Lenis (MIT, darkroom.engineering), skrifttypen Onest (SIL Open Font License) og fotos fra Unsplash.
+
+## Fotos
+
+Alle fotos er stemningsbilleder, ikke Curtanas egne varer. De er hentet på Unsplash under den gratis licens
+(https://unsplash.com/license, tjekket 28. december 2026). Ingen af dem viser et genkendeligt ansigt.
+
+| Fil | Fotograf | Kilde |
+| --- | --- | --- |
+| curtana-model, curtana-model-mobil | Saeed Anahid (model: Paniz Rahnama) | https://unsplash.com/photos/-GhLgB-oXNw |
+| curtana-kategori-armbaand, curtana-trin-2 | PRAHANT STUDIO | https://unsplash.com/photos/bxC7ywxrhcc |
+| curtana-kategori-halskaeder, curtana-trin-4, curtana-halskaede | Cat Han | https://unsplash.com/photos/Ks6wd1Zyf1o |
+| curtana-kategori-ringe, curtana-trin-1 | Tessa Edmiston | https://unsplash.com/photos/ECr_8nuXpBA |
+| curtana-kategori-oereringe | Nataliya Melnychuk | https://unsplash.com/photos/5ngCICAXiH0 |
+| curtana-trin-3 | Jackie Tsang | https://unsplash.com/photos/3_YP8_mh-Kg |
+
+Sværdbillederne (curtana-svaerd, curtana-svaerd-mobil, curtana-klinge) er tegnet til Curtana.
