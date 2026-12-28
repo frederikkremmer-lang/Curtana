@@ -14,6 +14,7 @@
       {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
       <address>
         {%- if section.settings.show_email and email != blank -%}<a href="mailto:{{ email }}">{{ email }}</a>{%- endif -%}
+        {%- if section.settings.show_email and settings.business_email != blank -%}<span>For virksomheder: <a href="mailto:{{ settings.business_email }}">{{ settings.business_email }}</a></span>{%- endif -%}
         {%- if section.settings.company != blank -%}<span>{{ section.settings.company | newline_to_br }}</span>{%- endif -%}
       </address>
     </div>
