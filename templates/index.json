@@ -251,7 +251,8 @@
         "button_label": "Læs om Curtana",
         "button_link": "shopify://pages/om-os",
         "anchor": "historien"
-      }
+      },
+      "disabled": true
     },
     "signup": {
       "type": "signup",
