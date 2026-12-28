@@ -13,7 +13,7 @@
       <div class="side">
         {% render 'ship-progress' %}
         {% render 'cart-sums' %}
-        <button type="submit" name="checkout" class="pill solid">{{ 'cart.checkout' | t }}</button>
+        {% render 'til-betaling', class: 'pill solid' %}
         {%- assign days = 'general.days' | t: count: settings.return_days -%}
         <p class="calm">{{ 'cart.calm' | t: days: days }}</p>
       </div>

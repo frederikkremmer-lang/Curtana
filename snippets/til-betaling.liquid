@@ -1,0 +1,18 @@
+{%- doc -%}
+  Betalingsknappen. Spærret, når der ligger en pladsholder i kurven, så ingen kommer til at betale for den.
+  @param {string} [class] - Knappens klasser
+{%- enddoc -%}
+{%- liquid
+  assign spaerret = false
+  for item in cart.items
+    if item.product.tags contains 'pladsholder'
+      assign spaerret = true
+    endif
+  endfor
+-%}
+{%- if spaerret -%}
+  <button type="button" class="{{ class }}" disabled>{{ 'cart.checkout' | t }}</button>
+  <p class="calm">Prøvebutik: her går kunden videre til Shopifys betaling. Knappen er slået fra for pladsholdere.</p>
+{%- else -%}
+  <button type="submit" name="checkout" class="{{ class }}">{{ 'cart.checkout' | t }}</button>
+{%- endif -%}

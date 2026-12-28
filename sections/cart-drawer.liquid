@@ -11,7 +11,7 @@
         {% render 'ship-progress' %}
         {% render 'cart-lines' %}
         {% render 'cart-sums' %}
-        <form action="{{ routes.cart_url }}" method="post"><button type="submit" name="checkout" class="pill solid wide">{{ 'cart.checkout' | t }}</button></form>
+        <form action="{{ routes.cart_url }}" method="post">{% render 'til-betaling', class: 'pill solid wide' %}</form>
         {%- assign days = 'general.days' | t: count: settings.return_days -%}
         <p class="calm">{{ 'cart.calm' | t: days: days }}</p>
         <p class="calm"><a class="remove" href="{{ routes.cart_url }}">{{ 'cart.view' | t }}</a></p>
