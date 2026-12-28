@@ -8,22 +8,22 @@
         "a": {
           "type": "item",
           "settings": {
-            "icon": "star",
-            "text": "Vi åbner snart"
+            "icon": "truck",
+            "text": "Fri fragt over [fri fragt]"
           }
         },
         "b": {
           "type": "item",
           "settings": {
-            "icon": "check",
-            "text": "Dansk webshop"
+            "icon": "box",
+            "text": "Levering [levering]"
           }
         },
         "c": {
           "type": "item",
           "settings": {
             "icon": "back",
-            "text": "14 dages fortrydelsesret"
+            "text": "[retur] returret"
           }
         }
       },
@@ -37,7 +37,7 @@
     "header": {
       "type": "header",
       "settings": {
-        "menu": "curtana-aabner-snart",
+        "menu": "curtana-hovedmenu",
         "small_menu": "curtana-sidefod",
         "cart_label": "Se din kurv",
         "over_hero": true

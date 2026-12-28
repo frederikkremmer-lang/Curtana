@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "proeve_varer": "proeve-ring-1,proeve-ring-2",
+        "proeve_titel": "Ringe",
+        "per_page": 24,
+        "show_description": true,
+        "show_filters": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

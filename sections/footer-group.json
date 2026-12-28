@@ -9,9 +9,8 @@
           "type": "menu",
           "settings": {
             "heading": "Curtana",
-            "menu": "curtana-aabner-snart"
-          },
-          "disabled": true
+            "menu": "curtana-hovedmenu"
+          }
         },
         "help": {
           "type": "menu",
@@ -34,10 +33,9 @@
       ],
       "settings": {
         "heading": "Forkæl\ndig selv",
-        "button_label": "Skriv til os",
+        "button_label": "Se smykkerne",
         "text": "Smykker og accessories til hverdagen.",
-        "show_email": true,
-        "button_link": "shopify://pages/contact"
+        "show_email": true
       }
     }
   },

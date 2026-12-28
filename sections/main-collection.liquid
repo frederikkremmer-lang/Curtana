@@ -1,6 +1,6 @@
 <div class="inner">
   <div class="coll-head">
-    <h1 class="h-section">{{ collection.title }}</h1>
+    <h1 class="h-section">{{ section.settings.proeve_titel | default: collection.title }}</h1>
     {%- if section.settings.show_description and collection.description != blank -%}<div class="rte narrow" style="margin-inline:0">{{ collection.description }}</div>{%- endif -%}
   </div>
   {%- liquid
@@ -60,7 +60,15 @@
       {%- for product in collection.products -%}
         {% render 'product-card', product: product, index: forloop.index0 %}
       {%- else -%}
-        <div class="empty-note"><p>{% if active > 0 %}{{ 'collection.no_match' | t }}{% else %}{{ 'collection.empty' | t }}{% endif %}</p>{%- if active > 0 or collection.handle != 'all' -%}<a class="pill solid" href="{% if active > 0 %}{{ collection.url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}">{% if active > 0 %}{{ 'collection.clear' | t }}{% else %}{{ 'collection.see_all' | t }}{% endif %}</a>{%- endif -%}</div>
+        {%- assign vist = 0 -%}
+        {%- if active == 0 and section.settings.proeve_varer != blank -%}
+          {%- assign proeve = section.settings.proeve_varer | split: ',' -%}
+          {%- for h in proeve -%}
+            {%- assign vare = all_products[h] -%}
+            {%- if vare.title != blank -%}{%- assign vist = vist | plus: 1 -%}{% render 'product-card', product: vare, index: forloop.index0 %}{%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+        {%- if vist == 0 -%}<div class="empty-note"><p>{% if active > 0 %}{{ 'collection.no_match' | t }}{% else %}{{ 'collection.empty' | t }}{% endif %}</p>{%- if active > 0 or collection.handle != 'all' -%}<a class="pill solid" href="{% if active > 0 %}{{ collection.url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}">{% if active > 0 %}{{ 'collection.clear' | t }}{% else %}{{ 'collection.see_all' | t }}{% endif %}</a>{%- endif -%}</div>{%- endif -%}
       {%- endfor -%}
     </div>
     {% render 'pagination', paginate: paginate %}
@@ -68,6 +76,8 @@
 </div>
 {% schema %}
 { "name": "Kollektion", "settings": [
+  { "type": "text", "id": "proeve_varer", "label": "Pladsholdere", "info": "Vises kun, når kategorien er tom." },
+  { "type": "text", "id": "proeve_titel", "label": "Pladsholder: overskrift" },
   { "type": "range", "id": "per_page", "label": "Produkter pr. side", "min": 8, "max": 48, "step": 4, "default": 24 },
   { "type": "checkbox", "id": "show_description", "label": "Vis beskrivelse", "default": true },
   { "type": "checkbox", "id": "show_filters", "label": "Vis filtre", "default": true, "info": "Filtrene vælges i appen Search & Discovery." }

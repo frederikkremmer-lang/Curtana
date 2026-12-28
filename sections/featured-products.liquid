@@ -4,13 +4,18 @@
     assign col = collections.all
   endif
   assign types = col.products | map: 'type' | uniq
+  assign proeve = '' | split: ''
+  if col.products.size == 0
+    assign proeve = 'proeve-ring-1,proeve-halskaede-1,proeve-oerering-1,proeve-armbaand-1,proeve-ring-2,proeve-halskaede-2,proeve-oerering-2,proeve-armbaand-2' | split: ','
+    assign types = 'Ringe,Halskæder,Øreringe,Armbånd' | split: ','
+  endif
 -%}
 <section class="facilities" data-shop aria-labelledby="shop-{{ section.id }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handle }}"{% endif %}>
   <div class="shop-head">
     <h2 class="h-section" style="margin-top:0" id="shop-{{ section.id }}" data-lines>{% render 'lines', text: section.settings.heading %}</h2>
     {%- if section.settings.text != blank -%}<p data-words>{{ section.settings.text }}</p>{%- endif -%}
   </div>
-  {%- if col.products.size > 1 -%}
+  {%- if col.products.size > 1 or proeve.size > 0 -%}
     <div class="shop-bar">
       <div class="filters" role="group" aria-label="{{ 'collection.filter_by' | t }}">
         {%- if section.settings.show_filter and types.size > 1 -%}
@@ -26,7 +31,12 @@
     {%- for product in col.products limit: section.settings.limit -%}
       {% render 'product-card', product: product, index: forloop.index0 %}
     {%- else -%}
-      {% render 'card-placeholders' %}
+      {%- assign vist = 0 -%}
+      {%- for h in proeve -%}
+        {%- assign vare = all_products[h] -%}
+        {%- if vare.title != blank -%}{%- assign vist = vist | plus: 1 -%}{% render 'product-card', product: vare, index: forloop.index0 %}{%- endif -%}
+      {%- endfor -%}
+      {%- if vist == 0 -%}{% render 'card-placeholders' %}{%- endif -%}
     {%- endfor -%}
   </div>
   {%- if col.products_count > section.settings.limit -%}

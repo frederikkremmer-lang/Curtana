@@ -6,6 +6,18 @@
       {% render 'buy-small', product: product, short: true %}
     </li>
   {%- endfor -%}
+{%- else -%}
+  {%- assign proeve = 'proeve-halskaede-1,proeve-armbaand-1' | split: ',' -%}
+  {%- for h in proeve -%}
+    {%- assign vare = all_products[h] -%}
+    {%- if vare.title != blank -%}
+      <li>
+        {{ vare.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}
+        <a class="nm" href="{{ vare.url }}">{{ vare.title }}<small>{% render 'price', price: vare.price, varies: vare.price_varies %}</small></a>
+        {% render 'buy-small', product: vare, short: true %}
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
 {%- endif -%}
 {% schema %}
 { "name": "Anbefalinger", "settings": [] }

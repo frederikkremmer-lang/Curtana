@@ -20,6 +20,11 @@
         if product == blank
           assign n = forloop.index0
           assign product = collections.all.products[n]
+          if product == blank
+            assign proeve = 'proeve-ring-1,proeve-halskaede-1,proeve-oerering-1' | split: ','
+            assign h = proeve[n]
+            assign product = all_products[h]
+          endif
         endif
         assign words = b.word_1 | append: '|' | append: b.word_2 | append: '|' | append: b.word_3 | append: '|' | append: b.word_4
         assign price = product.price | money

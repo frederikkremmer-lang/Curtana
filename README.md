@@ -38,3 +38,9 @@ Alle fotos er stemningsbilleder, ikke Curtanas egne varer. De er hentet på Unsp
 | curtana-trin-3 | Jackie Tsang | https://unsplash.com/photos/3_YP8_mh-Kg |
 
 Sværdbillederne (curtana-svaerd, curtana-svaerd-mobil, curtana-klinge) er tegnet til Curtana.
+
+## Prøvebutik (kun denne gren)
+
+Viser hele butikken med otte pladsholdere (Ring 1, Halskæde 1 osv.), så man kan se varesider, kategorier og kurv.
+Varerne ligger i Shopify som "Ikke listet" og hedder `proeve-...` i adressen. De forsvinder fra siderne,
+så snart der er rigtige varer. Slet dem i Shopify, før butikken åbner. Læg ikke denne gren i den aktive butik.

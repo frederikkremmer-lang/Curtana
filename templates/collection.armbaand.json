@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "proeve_varer": "proeve-armbaand-1,proeve-armbaand-2",
+        "proeve_titel": "Armbånd",
+        "per_page": 24,
+        "show_description": true,
+        "show_filters": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -25,10 +25,19 @@
       {%- endif -%}
     </div>
     <div class="cluster">
-      {%- if s.show_products and picks.size > 0 -%}
+      {%- assign proeve = '' | split: '' -%}
+      {%- if picks.size == 0 -%}{%- assign proeve = 'proeve-ring-1,proeve-halskaede-1,proeve-oerering-1' | split: ',' -%}{%- endif -%}
+      {%- if s.show_products and picks.size > 0 or s.show_products and proeve.size > 0 -%}
         <div class="collection" data-hero-cards role="group" aria-label="{{ 'collection.featured' | t }}">
           <div class="stack">
             {%- for product in picks limit: 3 -%}
+              <div class="glass-card">
+                <div class="thumb">{% if product.featured_image %}{{ product.featured_image | image_url: width: 200 | image_tag: class: 'cover', loading: 'lazy', alt: '' }}{% endif %}</div>
+                <div><p class="b">{{ product.title }}</p><p class="t">{% render 'price', price: product.price, varies: product.price_varies %}</p><a href="{{ product.url }}">{{ 'product.see' | t }}</a></div>
+              </div>
+            {%- endfor -%}
+            {%- for h in proeve -%}
+              {%- assign product = all_products[h] -%}
               <div class="glass-card">
                 <div class="thumb">{% if product.featured_image %}{{ product.featured_image | image_url: width: 200 | image_tag: class: 'cover', loading: 'lazy', alt: '' }}{% endif %}</div>
                 <div><p class="b">{{ product.title }}</p><p class="t">{% render 'price', price: product.price, varies: product.price_varies %}</p><a href="{{ product.url }}">{{ 'product.see' | t }}</a></div>

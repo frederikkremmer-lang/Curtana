@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "proeve_varer": "proeve-halskaede-1,proeve-halskaede-2",
+        "proeve_titel": "Halskæder",
+        "per_page": 24,
+        "show_description": true,
+        "show_filters": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
