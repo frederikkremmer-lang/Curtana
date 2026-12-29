@@ -1,19 +1,15 @@
 {
   "sections": {
-    "main": {
-      "type": "main-page",
-      "settings": {}
-    },
     "form": {
       "type": "contact-form",
       "settings": {
         "heading": "Skriv til os",
-        "text": "<p>Du kan også skrive direkte til [email].</p><p>Er du leverandør eller skriver for en virksomhed, så brug [erhvervsmail].</p>"
+        "text": "<p>Du kan også skrive direkte til [email].</p><p>Er du leverandør eller skriver for en virksomhed, så brug [erhvervsmail].</p>",
+        "show_details": true
       }
     }
   },
   "order": [
-    "main",
     "form"
   ]
 }

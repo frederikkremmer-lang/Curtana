@@ -758,3 +758,7 @@ main:focus{outline:none}
   .f-cols.three nav{flex:1;min-width:0}
   .f-cols.three .f-brand{flex:1.8}
 }
+
+/* contact page: address in small type below the form */
+.contact-details{margin-top:3rem;font-size:.875rem;line-height:1.5;color:var(--ink-soft)}
+.contact-details h2{margin-bottom:.375rem;font-size:1rem;line-height:1.5rem;font-weight:500;color:var(--ink)}
