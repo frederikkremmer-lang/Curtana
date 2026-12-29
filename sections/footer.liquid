@@ -1,6 +1,31 @@
 {%- assign email = settings.contact_email | default: shop.email -%}
 <footer class="footer" id="contact">
-  {%- if section.settings.heading != blank -%}
+  {%- comment -%} Forsiden har allerede "Skriv dig op", så dér vises den store tekst med knappen. {%- endcomment -%}
+  {%- if section.settings.show_signup and template.name != 'index' -%}
+    {%- assign form_id = 'f-signup-' | append: section.id -%}
+    <div class="cta signup">
+      <div>
+        <h2 class="big" id="{{ form_id }}-title" data-lines>{% render 'lines', text: section.settings.signup_heading %}</h2>
+        {%- if section.settings.signup_text != blank -%}<p class="f-lead">{{ section.settings.signup_text }}</p>{%- endif -%}
+      </div>
+      <div>
+        {%- form 'customer', id: form_id, class: 'signup-form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="note" role="status">{{ section.settings.signup_success }}</p>
+          {%- else -%}
+            {%- if form.errors -%}<div class="note bad" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+            <input type="hidden" name="contact[tags]" value="{{ section.settings.signup_tag | escape }}">
+            <label class="field" for="{{ form_id }}-email"><span>{{ 'contact.email' | t }}</span></label>
+            <div class="signup-row">
+              <input id="{{ form_id }}-email" type="email" name="contact[email]" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="{{ form_id }}-consent" value="{{ form.email | default: customer.email | escape }}">
+              <button type="submit" class="pill light">{{ section.settings.signup_button }}</button>
+            </div>
+            <div class="signup-consent rte" id="{{ form_id }}-consent">{{ section.settings.signup_consent }}</div>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+  {%- elsif section.settings.heading != blank -%}
     <div class="cta">
       <p class="big" style="margin-top:0" data-lines>{% render 'lines', text: section.settings.heading %}</p>
       {%- if section.settings.button_label != blank -%}
@@ -14,16 +39,31 @@
       {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
       <address>
         {%- if section.settings.show_email and email != blank -%}<a href="mailto:{{ email }}">{{ email }}</a>{%- endif -%}
-        {%- if section.settings.show_email and settings.business_email != blank -%}<span>For virksomheder: <a href="mailto:{{ settings.business_email }}">{{ settings.business_email }}</a></span>{%- endif -%}
         {%- if section.settings.company != blank -%}<span>{{ section.settings.company | newline_to_br }}</span>{%- endif -%}
       </address>
     </div>
     {%- for block in section.blocks -%}
+      {%- liquid
+        if block.type == 'categories'
+          assign shown = 0
+          for col in collections
+            if col.handle != 'frontpage' and col.products_count > 0
+              assign shown = shown | plus: 1
+            endif
+          endfor
+          if shown == 0
+            continue
+          endif
+        endif
+      -%}
       <nav aria-labelledby="f-{{ block.id }}" {{ block.shopify_attributes }}>
         <h3 id="f-{{ block.id }}">{{ block.settings.heading }}</h3>
         <ul>
           {%- if block.type == 'menu' -%}
             {%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+            {%- if block.settings.show_business and settings.business_email != blank -%}<li><a href="mailto:{{ settings.business_email }}">For virksomheder</a></li>{%- endif -%}
+          {%- elsif block.type == 'categories' -%}
+            {%- for col in collections -%}{%- if col.handle != 'frontpage' and col.products_count > 0 -%}<li><a href="{{ col.url }}">{{ col.title }}</a></li>{%- endif -%}{%- endfor -%}
           {%- else -%}
             {%- for policy in shop.policies -%}{%- if policy != blank -%}<li><a href="{{ policy.url }}">{{ policy.title }}</a></li>{%- endif -%}{%- endfor -%}
           {%- endif -%}
@@ -31,6 +71,19 @@
       </nav>
     {%- endfor -%}
   </div>
+  {%- assign networks = 'Instagram,TikTok,Facebook,Pinterest' | split: ',' -%}
+  {%- capture social -%}
+    {%- for network in networks -%}
+      {%- assign key = 'social_' | append: network | downcase -%}
+      {%- if section.settings[key] != blank -%}<li><a href="{{ section.settings[key] }}" rel="noopener">{{ network }}</a></li>{%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if social != blank or section.settings.show_payment -%}
+    <div class="f-extra">
+      {%- if social != blank -%}<div><h3>Følg os</h3><ul>{{ social }}</ul></div>{%- endif -%}
+      {%- if section.settings.show_payment -%}<div><h3>Du kan betale med</h3><ul class="f-pay">{%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}</ul></div>{%- endif -%}
+    </div>
+  {%- endif -%}
   <div class="f-bar">
     {%- assign withdraw_page = pages['fortryd-aftale'] -%}
     {%- if withdraw_page != blank -%}<a class="f-withdraw" href="{{ withdraw_page.url }}">{{ 'withdraw.link' | t }}</a>{%- endif -%}
@@ -41,18 +94,35 @@
 {
   "name": "Sidefod",
   "class": "section-gap",
-  "max_blocks": 3,
+  "max_blocks": 4,
   "settings": [
     { "type": "textarea", "id": "heading", "label": "Stor tekst", "default": "Forkæl\ndig selv", "info": "Hver linje animeres for sig." },
     { "type": "text", "id": "button_label", "label": "Knaptekst", "default": "Se smykkerne" },
     { "type": "url", "id": "button_link", "label": "Knaplink", "info": "Uden valg går knappen til alle produkter." },
+    { "type": "header", "content": "Skriv dig op" },
+    { "type": "checkbox", "id": "show_signup", "label": "Vis tilmelding på alle sider undtagen forsiden", "default": false },
+    { "type": "textarea", "id": "signup_heading", "label": "Overskrift", "default": "Få besked,\nnår vi åbner" },
+    { "type": "text", "id": "signup_text", "label": "Tekst" },
+    { "type": "text", "id": "signup_button", "label": "Knaptekst", "default": "Skriv mig op" },
+    { "type": "richtext", "id": "signup_consent", "label": "Samtykke", "default": "<p>Når du skriver dig op, siger du ja til at få mails fra Mardøl om åbningen og om vores smykker og accessories. Du kan altid afmelde dig gratis i hver mail.</p>", "info": "Skal fortælle, hvem der skriver, hvad mails handler om, og at man kan afmelde sig." },
+    { "type": "text", "id": "signup_success", "label": "Besked efter tilmelding", "default": "Tak. Du får en mail, når butikken åbner." },
+    { "type": "text", "id": "signup_tag", "label": "Mærke på kunden i Shopify", "default": "aabningsliste" },
+    { "type": "header", "content": "Om butikken" },
     { "type": "image_picker", "id": "logo", "label": "Logo" },
     { "type": "text", "id": "text", "label": "Kort tekst om butikken", "default": "Smykker til hverdagen, sendt direkte hjem til dig." },
     { "type": "checkbox", "id": "show_email", "label": "Vis mailadresse", "default": true },
-    { "type": "textarea", "id": "company", "label": "Firmaoplysninger", "info": "Firmanavn, adresse og CVR-nummer. Skal stå på en dansk webshop." }
+    { "type": "textarea", "id": "company", "label": "Firmaoplysninger", "info": "Firmanavn, adresse og CVR-nummer. Skal stå på en dansk webshop." },
+    { "type": "header", "content": "Sociale medier", "info": "Et link vises først, når feltet er udfyldt." },
+    { "type": "url", "id": "social_instagram", "label": "Instagram" },
+    { "type": "url", "id": "social_tiktok", "label": "TikTok" },
+    { "type": "url", "id": "social_facebook", "label": "Facebook" },
+    { "type": "url", "id": "social_pinterest", "label": "Pinterest" },
+    { "type": "header", "content": "Betaling" },
+    { "type": "checkbox", "id": "show_payment", "label": "Vis betalingsmåder", "default": false, "info": "Slå først til, når man kan betale i butikken. Viser kun dem, der er slået til i Shopify." }
   ],
   "blocks": [
-    { "type": "menu", "name": "Menu", "settings": [ { "type": "text", "id": "heading", "label": "Overskrift", "default": "Hjælp" }, { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" } ] },
+    { "type": "menu", "name": "Menu", "settings": [ { "type": "text", "id": "heading", "label": "Overskrift", "default": "Hjælp" }, { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }, { "type": "checkbox", "id": "show_business", "label": "Vis link til mail for virksomheder", "default": false } ] },
+    { "type": "categories", "name": "Kategorier", "limit": 1, "settings": [ { "type": "text", "id": "heading", "label": "Overskrift", "default": "Smykker", "info": "Vises først, når en kollektion har varer." } ] },
     { "type": "policies", "name": "Butikkens betingelser", "limit": 1, "settings": [ { "type": "text", "id": "heading", "label": "Overskrift", "default": "Betingelser" } ] }
   ],
   "enabled_on": { "groups": [ "footer" ] }
