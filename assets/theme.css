@@ -527,6 +527,8 @@ main:focus{outline:none}
 /* the feather reaches above and below the letters, so only the letters count in the layout */
 .brand svg.logo{--logo-h:3.3rem;display:block;flex:none;width:auto;height:var(--logo-h);margin:calc(var(--logo-h)*-.13) 0 calc(var(--logo-h)*-.31)}
 .loader .brand svg.logo{--logo-h:5rem}
+.mini .brand svg.logo{--logo-h:2.6rem}
+.f-brand .brand svg.logo{margin-bottom:0}
 @media (max-width:639px){
   .site-header .brand{flex:none}
   .site-header .brand svg.logo{--logo-h:2.2rem}
