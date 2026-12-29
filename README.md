@@ -5,7 +5,7 @@ Et færdigt Online Store 2.0-tema. Der er ikke noget, der skal bygges først.
 ## Forbind temaet
 
 1. Shopify: **Onlinebutik > Temaer > Tilføj tema > Opret forbindelse fra GitHub**.
-2. Vælg `frederikkremmer-lang/Curtana` og grenen **`shopify-tema`**. Grenen `main` indeholder den gamle HTML-side og kan ikke bruges.
+2. Vælg `frederikkremmer-lang/Mardoel` og grenen **`shopify-tema`**. Grenen `main` indeholder den gamle HTML-side og kan ikke bruges.
 
 ## Gør butikken klar
 

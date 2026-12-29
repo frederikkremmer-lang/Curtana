@@ -1,5 +1,5 @@
 [
-  { "name": "theme_info", "theme_name": "Mardøl", "theme_version": "1.0.0", "theme_author": "Mardøl", "theme_documentation_url": "https://github.com/frederikkremmer-lang/Curtana", "theme_support_url": "https://github.com/frederikkremmer-lang/Curtana/issues" },
+  { "name": "theme_info", "theme_name": "Mardøl", "theme_version": "1.0.0", "theme_author": "Mardøl", "theme_documentation_url": "https://github.com/frederikkremmer-lang/Mardoel", "theme_support_url": "https://github.com/frederikkremmer-lang/Mardoel/issues" },
   { "name": "Fragt, retur og kontakt", "settings": [
     { "type": "paragraph", "content": "Skriv tallene her én gang. I temaets tekster kan du bruge [fri fragt], [fragt], [levering], [retur], [email] og [erhvervsmail], så indsættes de automatisk." },
     { "type": "number", "id": "free_shipping_over", "label": "Fri fragt fra (kr.)", "default": 399, "info": "0 skjuler beskeden om fri fragt i kurven. Selve fragtprisen styres under Indstillinger > Fragt og levering i Shopify, og de to skal passe sammen." },
