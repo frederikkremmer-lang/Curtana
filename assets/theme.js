@@ -1,4 +1,4 @@
-/* Curtana theme script. No build step: this file is served as it is. */
+/* Mardøl theme script. No build step: this file is served as it is. */
 const FONT_BASE = 16, BASE_W = 1920, COEF = 0.6666;
 const MIN_VISIBLE_MS = 700, MAX_VISIBLE_MS = 2600, EXIT_MS = 850;
 const COLLECTION_MS = 3800;
@@ -628,7 +628,7 @@ function begin() {
 const loader = document.getElementById('loader');
 if (!loader) begin();
 else {
-  try { sessionStorage.setItem('curtana-start', '1'); } catch {}
+  try { sessionStorage.setItem('mardoel-start', '1'); } catch {}
   lock('loader');
   const mark = document.getElementById('loader-mark');
   setNow(mark, { opacity: 0, y: 16 });

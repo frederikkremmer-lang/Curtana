@@ -11,8 +11,8 @@
       {{ s.image | image_url: width: 2400 | image_tag: class: 'cover', loading: 'eager', fetchpriority: 'high', widths: '800,1200,1800,2400', sizes: '(max-width: 640px) 220vw, 100vw' }}
     {%- else -%}
       <picture>
-        <source media="(max-aspect-ratio: 3/4)" srcset="{{ 'curtana-model-mobil.jpg' | asset_url }}" width="1100" height="2420">
-        <img class="cover" src="{{ 'curtana-model.jpg' | asset_url }}" alt="Kvinde i hvid skjorte med guldfarvet halskæde, ørering og ring i sollys" width="2400" height="1714" fetchpriority="high">
+        <source media="(max-aspect-ratio: 3/4)" srcset="{{ 'mardoel-model-mobil.jpg' | asset_url }}" width="1100" height="2420">
+        <img class="cover" src="{{ 'mardoel-model.jpg' | asset_url }}" alt="Kvinde i hvid skjorte med guldfarvet halskæde, ørering og ring i sollys" width="2400" height="1714" fetchpriority="high">
       </picture>
     {%- endif -%}
   </div></div>
@@ -49,7 +49,7 @@
             {%- if s.card_image -%}
               {{ s.card_image | image_url: width: 300 | image_tag: class: 'cover', loading: 'lazy' }}
             {%- else -%}
-              <img class="cover" loading="lazy" src="{{ 'curtana-halskaede.jpg' | asset_url }}" alt="Flad guldfarvet halskæde til en sort blazer" width="700" height="731">
+              <img class="cover" loading="lazy" src="{{ 'mardoel-halskaede.jpg' | asset_url }}" alt="Flad guldfarvet halskæde til en sort blazer" width="700" height="731">
             {%- endif -%}
           </div>
         </article>
