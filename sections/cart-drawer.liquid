@@ -16,7 +16,7 @@
         <p class="calm">{{ 'cart.calm' | t: days: days }}</p>
         <p class="calm"><a class="remove" href="{{ routes.cart_url }}">{{ 'cart.view' | t }}</a></p>
       {%- else -%}
-        <div class="empty"><p>{{ 'cart.empty' | t }}</p><a class="pill solid" href="{{ routes.all_products_collection_url }}">{{ 'general.back_to_shop' | t }}</a></div>
+        <div class="empty"><p>{{ 'cart.empty' | t }}</p>{% render 'shop-button' %}</div>
       {%- endif -%}
     </div>
   </div>

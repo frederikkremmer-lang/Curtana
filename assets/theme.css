@@ -482,7 +482,7 @@ html.lenis,html.lenis body{height:auto}
 #qv-add{display:none}
 .drawer .calm{font-size:.8rem;line-height:1.4;color:var(--ink-soft);text-align:center;margin-top:.75rem}
 @media (max-width:639px){
-  .usp{justify-content:space-between;font-size:.75rem;line-height:1rem}
+  .usp{justify-content:space-between;gap:.375rem;font-size:clamp(.625rem,3.2vw,.75rem);line-height:1rem;white-space:nowrap}
   .usp li{gap:.375rem}
   .usp svg{width:1rem;height:1rem}
   .product .meta{flex-direction:column;gap:.375rem}

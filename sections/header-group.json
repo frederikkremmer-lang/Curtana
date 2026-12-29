@@ -9,7 +9,7 @@
           "type": "item",
           "settings": {
             "icon": "star",
-            "text": "Vi åbner snart"
+            "text": "Åbner snart"
           }
         },
         "b": {
@@ -23,7 +23,7 @@
           "type": "item",
           "settings": {
             "icon": "back",
-            "text": "14 dages fortrydelsesret"
+            "text": "14 dages retur"
           }
         }
       },
