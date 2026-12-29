@@ -529,7 +529,7 @@ main:focus{outline:none}
 .loader .brand svg.logo{--logo-h:5rem}
 @media (max-width:639px){
   .site-header .brand{flex:none}
-  .site-header .brand svg.logo{--logo-h:2.45rem}
+  .site-header .brand svg.logo{--logo-h:2.2rem}
 }
 .frame:has(.header-wrap.over) main > .shopify-section:first-child .hero{padding-top:4rem}
 .frame:not(:has(main > .shopify-section:first-child .hero)) .header-wrap.over{height:auto}
