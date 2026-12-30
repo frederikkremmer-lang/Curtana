@@ -41,6 +41,9 @@
         {%- if section.settings.show_email and email != blank -%}<a href="mailto:{{ email }}">{{ email }}</a>{%- endif -%}
         {%- if section.settings.company != blank -%}<span>{{ section.settings.company | newline_to_br }}</span>{%- endif -%}
       </address>
+      {%- if section.settings.social_instagram != blank -%}
+        <a class="f-insta" href="{{ section.settings.social_instagram }}" target="_blank" rel="noopener" aria-label="{{ shop.name | escape }} på Instagram (åbner i en ny fane)">{% render 'icon', name: 'instagram' %}</a>
+      {%- endif -%}
     </div>
     {%- for block in section.blocks -%}
       {%- liquid
@@ -71,7 +74,7 @@
       </nav>
     {%- endfor -%}
   </div>
-  {%- assign networks = 'Instagram,TikTok,Facebook,Pinterest' | split: ',' -%}
+  {%- assign networks = 'TikTok,Facebook,Pinterest' | split: ',' -%}
   {%- capture social -%}
     {%- for network in networks -%}
       {%- assign key = 'social_' | append: network | downcase -%}
@@ -113,7 +116,7 @@
     { "type": "checkbox", "id": "show_email", "label": "Vis mailadresse", "default": true },
     { "type": "textarea", "id": "company", "label": "Firmaoplysninger", "info": "Firmanavn, adresse og CVR-nummer. Skal stå på en dansk webshop." },
     { "type": "header", "content": "Sociale medier", "info": "Et link vises først, når feltet er udfyldt." },
-    { "type": "url", "id": "social_instagram", "label": "Instagram" },
+    { "type": "url", "id": "social_instagram", "label": "Instagram", "info": "Vises som ikon under firmaoplysningerne." },
     { "type": "url", "id": "social_tiktok", "label": "TikTok" },
     { "type": "url", "id": "social_facebook", "label": "Facebook" },
     { "type": "url", "id": "social_pinterest", "label": "Pinterest" },

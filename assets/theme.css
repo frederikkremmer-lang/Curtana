@@ -762,3 +762,8 @@ main:focus{outline:none}
 /* contact page: address in small type below the form */
 .contact-details{margin-top:3rem;font-size:.875rem;line-height:1.5;color:var(--ink-soft)}
 .contact-details h2{margin-bottom:.375rem;font-size:1rem;line-height:1.5rem;font-weight:500;color:var(--ink)}
+
+/* Instagram icon in the footer */
+.f-insta{display:inline-grid;place-items:center;width:2.75rem;height:2.75rem;margin:1rem 0 0 -.625rem;border-radius:var(--radius-pill);color:#fff}
+.f-insta .ico{width:1.5rem;height:1.5rem}
+@media (hover:hover){.f-insta:hover{background:rgba(255,255,255,.12)}}
