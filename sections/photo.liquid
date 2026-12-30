@@ -1,0 +1,36 @@
+{%- assign s = section.settings -%}
+<section class="photo"{% if s.heading != blank %} aria-labelledby="photo-{{ section.id }}"{% endif %}>
+  {%- if s.image -%}
+    <picture>
+      {%- if s.image_mobile -%}<source media="(max-width: 639px)" srcset="{{ s.image_mobile | image_url: width: 1000 }}">{%- endif -%}
+      {{ s.image | image_url: width: 2400 | image_tag: class: 'cover', loading: 'lazy', widths: '800,1200,1800,2400', sizes: '100vw' }}
+    </picture>
+  {%- else -%}
+    <picture>
+      <source media="(max-width: 639px)" srcset="{{ 'mardoel-haender-mobil.jpg' | asset_url }}" width="1000" height="1250">
+      <img class="cover" loading="lazy" src="{{ 'mardoel-haender.jpg' | asset_url }}" alt="To hænder med tynde guldfarvede ringe og armbånd foran et sort forhæng" width="2200" height="1100">
+    </picture>
+  {%- endif -%}
+  {%- if s.heading != blank or s.button_label != blank -%}
+    <div class="photo-text">
+      {%- if s.heading != blank -%}<h2 class="h-section" id="photo-{{ section.id }}" data-lines>{% render 'lines', text: s.heading %}</h2>{%- endif -%}
+      {%- if s.button_label != blank and s.button_link != blank -%}<a class="pill light" href="{{ s.button_link }}">{{ s.button_label }}</a>{%- endif -%}
+    </div>
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Stort billede",
+  "class": "section-gap",
+  "settings": [
+    { "type": "paragraph", "content": "Et stort billede af smykker på et menneske. Sæt det ind mellem varerne." },
+    { "type": "image_picker", "id": "image", "label": "Billede", "info": "Bredt billede. Uden valg vises et stemningsbillede fra Unsplash." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Billede på mobil", "info": "Højt billede. Kan undværes." },
+    { "type": "textarea", "id": "heading", "label": "Overskrift", "info": "Hold den kort. Den står med hvidt oven på billedet." },
+    { "type": "text", "id": "button_label", "label": "Knaptekst" },
+    { "type": "url", "id": "button_link", "label": "Knaplink" }
+  ],
+  "disabled_on": { "groups": [ "header", "footer" ] },
+  "presets": [ { "name": "Stort billede" } ]
+}
+{% endschema %}

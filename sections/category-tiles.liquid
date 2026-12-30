@@ -15,7 +15,7 @@
         if pic == blank and b.fallback == 'none'
           assign pic = col.featured_image
         endif
-        assign asset = 'curtana-kategori-' | append: b.fallback | append: '.jpg'
+        assign asset = 'mardoel-kategori-' | append: b.fallback | append: '.jpg'
       -%}
       <li data-inview='{"y":40}' data-spring="180,26" data-delay="{{ delay }}" {{ block.shopify_attributes }}>
         {%- assign til = routes.all_products_collection_url | append: '?view=' | append: b.fallback -%}<a href="{{ col.url | default: til }}" data-hover='{"scale":1.03}' data-hspring="300,22"><div class="tile" data-target>

@@ -1,5 +1,6 @@
-<section class="inner" style="padding-top:0"><div class="narrow">
-  {%- if section.settings.heading != blank -%}<h2 class="h-section" style="font-size:2rem">{{ section.settings.heading }}</h2>{%- endif -%}
+{%- assign details = section.settings.show_details -%}
+<section class="inner"{% unless details %} style="padding-top:0"{% endunless %}><div class="narrow">
+  {%- if section.settings.heading != blank -%}{%- if details -%}<h1 class="h-section">{{ section.settings.heading }}</h1>{%- else -%}<h2 class="h-section" style="font-size:2rem">{{ section.settings.heading }}</h2>{%- endif -%}{%- endif -%}
   {%- if section.settings.text != blank -%}<div class="rte" style="margin-top:1rem">{% render 'tokens', text: section.settings.text %}</div>{%- endif -%}
   {%- form 'contact', class: 'stack-form' -%}
     {%- if form.posted_successfully? -%}<p class="note" role="status">{{ 'contact.sent' | t }}</p>{%- endif -%}
@@ -11,8 +12,14 @@
     <label class="field"><span>{{ 'contact.message' | t }}</span><textarea name="contact[body]" rows="6" required>{{ form.body | escape }}</textarea></label>
     <button type="submit" class="pill solid">{{ 'contact.send' | t }}</button>
   {%- endform -%}
+  {%- if details -%}
+    <div class="contact-details">
+      <h2>{{ page.title }}</h2>
+      {{ page.content }}
+    </div>
+  {%- endif -%}
 </div></section>
 {% schema %}
-{ "name": "Kontaktformular", "settings": [ { "type": "text", "id": "heading", "label": "Overskrift", "default": "Skriv til os" }, { "type": "richtext", "id": "text", "label": "Tekst" } ],
+{ "name": "Kontaktformular", "settings": [ { "type": "text", "id": "heading", "label": "Overskrift", "default": "Skriv til os" }, { "type": "richtext", "id": "text", "label": "Tekst" }, { "type": "checkbox", "id": "show_details", "label": "Vis sidens titel og tekst med småt under formularen", "default": false, "info": "Brug den på siden Kontakt i stedet for sektionen Side." } ],
   "disabled_on": { "groups": [ "header", "footer" ] }, "presets": [ { "name": "Kontaktformular" } ] }
 {% endschema %}

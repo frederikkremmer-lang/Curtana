@@ -1,4 +1,4 @@
-/* Curtana theme script. No build step: this file is served as it is. */
+/* Mardøl theme script. No build step: this file is served as it is. */
 const FONT_BASE = 16, BASE_W = 1920, COEF = 0.6666;
 const MIN_VISIBLE_MS = 700, MAX_VISIBLE_MS = 2600, EXIT_MS = 850;
 const COLLECTION_MS = 3800;
@@ -348,7 +348,7 @@ function initShop(shop) {
 /* ============================== product page ============================ */
 function initProduct(page) {
   const variants = JSON.parse($('[data-variants]', page).textContent);
-  const sets = $$('[data-option]', page), idField = $('[data-variant-id]', page), buys = $$('[data-buy]', page);
+  const sets = $$('[data-option]', page), idField = $('[data-variant-id]', page), buys = $$('[data-buy]', page), notify = $('[data-notify]', page);
   const picks = () => sets.map(f => $('input:checked', f)?.value);
 
   const showMedia = id => {
@@ -375,6 +375,11 @@ function initProduct(page) {
     const complete = now.every(p => p !== undefined);
     const v = complete ? variants.find(x => x.options.every((o, i) => o === now[i])) : null;
     if (idField) { idField.value = v ? v.id : ''; idField.disabled = !v; }
+    if (notify) {
+      const field = $('[data-notify-variant]', notify);
+      if (field) field.value = now.filter(Boolean).join(' / ');
+      if (!notify.hasAttribute('data-posted') && !notify.querySelector('[role=alert]')) notify.hidden = complete ? !!v?.available : variants.some(x => x.available);
+    }
     if (!complete) return;
     buys.forEach(b => { b.disabled = !v?.available; b.textContent = !v ? S.unavailable : v.available ? S.add : S.soldOut; });
     if (!v) return;
@@ -628,7 +633,7 @@ function begin() {
 const loader = document.getElementById('loader');
 if (!loader) begin();
 else {
-  try { sessionStorage.setItem('curtana-start', '1'); } catch {}
+  try { sessionStorage.setItem('mardoel-start', '1'); } catch {}
   lock('loader');
   const mark = document.getElementById('loader-mark');
   setNow(mark, { opacity: 0, y: 16 });

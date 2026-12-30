@@ -8,8 +8,8 @@
         "a": {
           "type": "item",
           "settings": {
-            "icon": "truck",
-            "text": "Fri fragt over [fri fragt]"
+            "icon": "star",
+            "text": "Åbner snart"
           }
         },
         "b": {
@@ -23,7 +23,7 @@
           "type": "item",
           "settings": {
             "icon": "back",
-            "text": "[retur] returret"
+            "text": "14 dages retur"
           }
         }
       },

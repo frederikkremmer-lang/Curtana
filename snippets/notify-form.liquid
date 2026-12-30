@@ -1,0 +1,31 @@
+{%- doc -%}
+  "Skriv dig op" på udsolgte varer. Sender en almindelig mail til butikken med varens navn. Der sendes ikke selv besked til kunden.
+  @param {product} product - Produktet
+  @param {variant} [chosen] - Den valgte variant
+{%- enddoc -%}
+{%- assign notify_id = 'notify-' | append: product.id -%}
+{%- assign posted = false -%}
+{%- assign show = false -%}
+{%- if product.available == false -%}{%- assign show = true -%}{%- elsif chosen and chosen.available == false -%}{%- assign show = true -%}{%- endif -%}
+{%- capture form_html -%}
+  {%- form 'contact', id: notify_id, class: 'notify-form' -%}
+    {%- if form.posted_successfully? -%}
+      {%- assign posted = true -%}
+      <p role="status">{{ 'notify.sent' | t }}</p>
+    {%- else -%}
+      {%- if form.errors -%}{%- assign show = true -%}<p class="cart-error" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+      <input type="hidden" name="contact[Vare]" value="{{ product.title | escape }}">
+      <input type="hidden" name="contact[Valg]" value="{% unless product.has_only_default_variant %}{{ chosen.title | escape }}{% endunless %}" data-notify-variant>
+      <input type="hidden" name="contact[body]" value="{{ 'notify.subject' | t }}: {{ product.title | escape }}">
+      <label for="{{ notify_id }}-email">{{ 'contact.email' | t }}</label>
+      <div class="notify-row">
+        <input id="{{ notify_id }}-email" type="email" name="contact[email]" autocomplete="email" autocapitalize="off" spellcheck="false" required value="{{ form.email | default: customer.email | escape }}">
+        <button type="submit" class="pill solid">{{ 'notify.button' | t }}</button>
+      </div>
+    {%- endif -%}
+  {%- endform -%}
+{%- endcapture -%}
+<div class="notify" data-notify{% if posted %} data-posted{% endif %}{% unless show or posted %} hidden{% endunless %}>
+  {%- unless posted -%}<h2>{{ 'notify.heading' | t }}</h2><p>{{ 'notify.text' | t }}</p>{%- endunless -%}
+  {{ form_html }}
+</div>

@@ -5,7 +5,7 @@
       {%- liquid
         assign delay = forloop.index0 | times: 90
         assign n = forloop.index0 | modulo: 4 | plus: 1
-        assign asset = 'curtana-trin-' | append: n | append: '.jpg'
+        assign asset = 'mardoel-trin-' | append: n | append: '.jpg'
       -%}
       <li data-inview='{"y":40}' data-spring="180,26" data-delay="{{ delay }}" {{ block.shopify_attributes }}>
         <div class="pic">

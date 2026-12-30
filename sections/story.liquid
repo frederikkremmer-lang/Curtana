@@ -4,7 +4,7 @@
     {%- if s.image -%}
       {{ s.image | image_url: width: 1200 | image_tag: class: 'cover', loading: 'lazy', widths: '400,700,1000,1200', sizes: '(min-width: 768px) 42vw, 92vw' }}
     {%- else -%}
-      <img class="cover" loading="lazy" src="{{ 'curtana-klinge.jpg' | asset_url }}" alt="Sværdets klinge, der er skåret lige af for enden" width="1000" height="1250">
+      <img class="cover" loading="lazy" src="{{ 'mardoel-halskaede.jpg' | asset_url }}" alt="Flad guldfarvet halskæde til en sort blazer" width="700" height="731">
     {%- endif -%}
   </div>
   <div class="story-text">
@@ -19,8 +19,8 @@
 {
   "name": "Historien",
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Billede", "info": "Uden valg vises billedet af det korte sværd." },
-    { "type": "textarea", "id": "heading", "label": "Overskrift", "default": "Noget smukt behøver\nikke være stort" },
+    { "type": "image_picker", "id": "image", "label": "Billede", "info": "Uden valg vises et billede af en halskæde." },
+    { "type": "textarea", "id": "heading", "label": "Overskrift", "default": "Guld er\nMardølls tårer" },
     { "type": "richtext", "id": "text", "label": "Tekst", "default": "<p>Fortæl kort, hvor navnet kommer fra.</p>" },
     { "type": "text", "id": "button_label", "label": "Knaptekst", "default": "Læs hele historien" },
     { "type": "url", "id": "button_link", "label": "Knaplink" },

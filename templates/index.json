@@ -236,9 +236,9 @@
     "story": {
       "type": "story",
       "settings": {
-        "heading": "Noget smukt behøver\nikke være stort",
-        "text": "<p>Da smeden prøvede klingen mod en marmorblok, knækkede den. Han kasserede den ikke. Han smedede den om, kortere end før.</p><p>Det blev Holger Danskes sværd: Curtana, den korte. Derfra har vi navnet.</p>",
-        "button_label": "Læs om Curtana",
+        "heading": "Guld er\nMardølls tårer",
+        "text": "<p>Mardøl er et af gudinden Frejas navne. Hun græd tårer af guld, og i gamle digte kaldes guld for Mardølls tårer.</p>",
+        "button_label": "Læs om Mardøl",
         "button_link": "shopify://pages/om-os",
         "anchor": "historien"
       },
@@ -252,6 +252,12 @@
         "anchor": "faa-besked"
       },
       "disabled": true
+    },
+    "photo": {
+      "type": "photo",
+      "settings": {
+        "heading": "Enkle smykker,\ntæt på"
+      }
     }
   },
   "order": [
@@ -259,6 +265,7 @@
     "story",
     "signup",
     "categories",
+    "photo",
     "products",
     "spotlight",
     "steps",

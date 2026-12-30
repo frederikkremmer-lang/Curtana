@@ -7,7 +7,7 @@
   {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
   <meta name="theme-color" content="{{ settings.color_brand_deep }}">
   <link rel="canonical" href="{{ canonical_url }}">
-  {% if settings.favicon %}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 48, height: 48 }}">{% else %}<link rel="icon" type="image/svg+xml" href="{{ 'curtana-ikon.svg' | asset_url }}">{% endif %}
+  {% if settings.favicon %}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 48, height: 48 }}">{% else %}<link rel="icon" type="image/svg+xml" href="{{ 'mardoel-ikon.svg' | asset_url }}">{% endif %}
   {% render 'social-meta' %}
   <script>document.documentElement.className = 'js';</script>
   {% unless settings.use_custom_font %}{{ 'onest-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}{% endunless %}
@@ -38,11 +38,11 @@
   {% render 'icon-sprite' %}
   {% if settings.show_loader and template.name == 'index' and request.design_mode == false %}
     <div class="loader" id="loader" aria-hidden="true">
-      <div class="brand" id="loader-mark">{% render 'logo' %}</div>
+      <div class="brand" id="loader-mark">{% render 'logo', large: true %}</div>
       <div class="track"><i id="loader-fill"></i></div>
     </div>
     <script>
-      try { if (sessionStorage.getItem('curtana-start')) document.getElementById('loader').remove(); } catch (e) {}
+      try { if (sessionStorage.getItem('mardoel-start')) document.getElementById('loader').remove(); } catch (e) {}
     </script>
     <noscript><style>.loader{display:none}</style></noscript>
   {% endif %}

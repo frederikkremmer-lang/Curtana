@@ -3,7 +3,7 @@
     "skip": "Gå til indhold", "page": "side {{ page }}", "days": { "one": "{{ count }} dag", "other": "{{ count }} dage" },
     "show_item": "Vis smykke", "menu": "Menu", "main_menu": "Hovedmenu", "shortcuts": "Genveje", "open_menu": "Åbn menu", "close_menu": "Luk menu",
     "to_top": "{{ shop }}, til forsiden", "search": "Søg", "account": "Din konto", "usp": "Det får du", "arrow_prev": "Forrige smykke", "arrow_next": "Næste smykke",
-    "previous": "Forrige", "next": "Næste", "pagination": "Sider", "back_to_shop": "Se smykkerne", "help": "Hjælp"
+    "previous": "Forrige", "next": "Næste", "pagination": "Sider", "back_to_shop": "Se smykkerne", "back_to_home": "Til forsiden", "help": "Hjælp"
   },
   "product": {
     "add": "Læg i kurv", "added": "Tilføjet", "add_short": "Tilføj", "choose": "Vælg", "choose_size": "Vælg størrelse", "choose_variant": "Vælg variant", "sold_out": "Udsolgt", "unavailable": "Findes ikke",
@@ -22,10 +22,11 @@
     "calm": "Prøv det hjemme. Du har {{ days }} til at sende det retur.", "error": "Noget gik galt. Prøv igen."
   },
   "contact": { "name": "Navn", "email": "E-mail", "message": "Besked", "send": "Send besked", "sent": "Tak for din besked. Vi vender tilbage hurtigst muligt." },
+  "notify": { "heading": "Skriv dig op", "text": "Så får du en mail, når smykket er på lager igen. Vi bruger kun din mail til det.", "button": "Giv mig besked", "sent": "Tak. Du får en mail, når smykket er på lager igen.", "subject": "Kunden vil have besked, når varen er på lager" },
   "withdraw": { "link": "Fortryd aftale her", "subject": "Kunden fortryder sit køb", "order": "Ordrenummer", "email": "E-mail, hvor du får kvitteringen", "items": "Hvilke varer vil du fortryde? Lad feltet stå tomt, hvis det er hele ordren.", "confirm": "Bekræft fortrydelse", "sent": "Vi har modtaget din fortrydelse og sender dig en kvittering på e-mail.", "owner_note": "Kun synlig for dig: Formularen sender ikke selv en kvittering til kunden. Det skal være på plads, før butikken åbner." },
   "producer": { "maker": "Producent", "eu": "Ansvarlig i EU", "warnings": "Advarsler", "sku": "Varenummer" },
   "search": { "title": "Søg", "placeholder": "Hvad leder du efter?", "submit": "Søg", "results": { "one": "{{ count }} resultat for “{{ terms }}”", "other": "{{ count }} resultater for “{{ terms }}”" }, "none": "Vi fandt ikke noget for “{{ terms }}”. Prøv et andet ord." },
-  "not_found": { "title": "Siden findes ikke", "text": "Den kan være flyttet eller slettet. Se vores smykker i stedet." },
+  "not_found": { "title": "Siden findes ikke", "text": "Den kan være flyttet eller slettet. Se vores smykker i stedet.", "text_no_items": "Den kan være flyttet eller slettet." },
   "blog": { "empty": "Der er ingen indlæg endnu.", "back": "Tilbage til {{ title }}" },
   "password": { "enter": "Adgangskode", "submit": "Åbn butikken", "owner": "Er du butikkens ejer?", "login": "Log ind her" },
   "gift_card": { "title": "Dit gavekort", "remaining": "Tilbage på kortet: {{ amount }}", "expires": "Udløber {{ date }}", "expired": "Gavekortet er udløbet", "disabled": "Gavekortet er ikke aktivt", "use": "Brug koden, når du betaler.", "wallet": "Føj til Apple Wallet", "qr": "QR-kode til gavekortet", "shop": "Gå til butikken" },

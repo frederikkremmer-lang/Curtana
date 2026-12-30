@@ -47,6 +47,8 @@
           {%- when '@app' -%}
             {% render block %}
           {%- when 'title' -%}
+            {%- assign label = product.metafields.custom.maerkat.value -%}
+            {%- if label != blank -%}<p class="p-label">{{ label | escape }}</p>{%- endif -%}
             <h1 {{ block.shopify_attributes }}>{{ product.title }}</h1>
           {%- when 'price' -%}
             {%- assign varies = false -%}
@@ -59,7 +61,7 @@
             {%- if product.description != blank -%}<div class="p-desc rte" {{ block.shopify_attributes }}>{{ product.description }}</div>{%- endif -%}
           {%- when 'facts' -%}
             {%- assign material = product.metafields.custom.materiale.value -%}
-            <ul class="facts" {{ block.shopify_attributes }}>
+            {%- capture facts -%}
               {%- if b.show_material and material != blank -%}<li>{% render 'icon', name: 'check' %}<span>{{ material }}</span></li>{%- endif -%}
               {%- if b.text_1 != blank -%}<li>{% render 'icon', name: 'check' %}<span>{% render 'tokens', text: b.text_1 %}</span></li>{%- endif -%}
               {%- if b.text_2 != blank -%}<li>{% render 'icon', name: 'check' %}<span>{% render 'tokens', text: b.text_2 %}</span></li>{%- endif -%}
@@ -68,7 +70,8 @@
                 {%- assign amount = goal | money_without_trailing_zeros -%}
                 <li>{% render 'icon', name: 'check' %}<span>{% if shown.price >= goal %}{{ 'product.free_on_this' | t }}{% else %}{{ 'product.free_over' | t: amount: amount }}{% endif %}</span></li>
               {%- endif -%}
-            </ul>
+            {%- endcapture -%}
+            {%- if facts != blank -%}<ul class="facts" {{ block.shopify_attributes }}>{{ facts }}</ul>{%- endif -%}
           {%- when 'variants' -%}
             {%- if multi -%}
               <div data-options {{ block.shopify_attributes }}>
@@ -79,7 +82,7 @@
                     <legend>{{ option.name }}</legend>
                     <div>
                       {%- for value in option.values -%}
-                        <label><input type="radio" form="{{ form_id }}" name="options[{{ option.name | escape }}]" value="{{ value | escape }}"{% if chosen.options[option_index] == value or option.values.size == 1 %} checked{% endif %}><span>{{ value }}</span></label>
+                        <label><input type="radio" form="{{ form_id }}" name="options[{{ option.name | escape }}]" value="{{ value | escape }}"{% if chosen.options[option_index] == value or option.values.size == 1 %} checked{% endif %}><span>{% if name == 'farve' or name == 'color' %}{% render 'colour-dot', name: value.name, hex: value.swatch.color %}{% endif %}{{ value }}</span></label>
                       {%- endfor -%}
                     </div>
                     <p class="need-size" role="alert" data-need hidden>{{ 'product.need_choice' | t: option: name }}</p>
@@ -97,7 +100,15 @@
                 <button type="submit" class="pill solid wide js-main-buy" data-buy{% unless product.available %} disabled{% endunless %}>{% if product.available %}{{ 'product.add' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</button>
                 <p class="cart-error" role="alert" data-error hidden></p>
               {%- endform -%}
+              {% render 'notify-form', product: product, chosen: chosen %}
             </div>
+          {%- when 'terms' -%}
+            {%- capture terms -%}
+              {%- if b.text_1 != blank -%}<li>{% render 'icon', name: 'truck' %}<span>{% render 'tokens', text: b.text_1 %}</span></li>{%- endif -%}
+              {%- if b.text_2 != blank -%}<li>{% render 'icon', name: 'box' %}<span>{% render 'tokens', text: b.text_2 %}</span></li>{%- endif -%}
+              {%- if b.text_3 != blank -%}<li>{% render 'icon', name: 'back' %}<span>{% render 'tokens', text: b.text_3 %}</span></li>{%- endif -%}
+            {%- endcapture -%}
+            {%- if terms != blank -%}<ul class="terms" {{ block.shopify_attributes }}>{{ terms }}</ul>{%- endif -%}
           {%- when 'assurance' -%}
             <div class="assure" {{ block.shopify_attributes }}>{% render 'icon', name: 'back' %}<div><b>{% render 'tokens', text: b.heading %}</b><span>{% render 'tokens', text: b.text %}</span></div></div>
           {%- when 'related' -%}
@@ -161,6 +172,12 @@
     ] },
     { "type": "variants", "name": "Størrelser og varianter", "limit": 1 },
     { "type": "buy", "name": "Læg i kurv", "limit": 1 },
+    { "type": "terms", "name": "Levering, fragt og retur", "limit": 1, "settings": [
+      { "type": "paragraph", "content": "Tre korte linjer under købsknappen. En tom linje vises ikke. Du kan bruge [levering], [fragt], [fri fragt] og [retur]." },
+      { "type": "text", "id": "text_1", "label": "Levering", "default": "Leveres på [levering]" },
+      { "type": "text", "id": "text_2", "label": "Fragt", "default": "Fragten koster [fragt], gratis fra [fri fragt]" },
+      { "type": "text", "id": "text_3", "label": "Retur", "default": "[retur] til at fortryde købet" }
+    ] },
     { "type": "assurance", "name": "Tryghed", "settings": [ { "type": "text", "id": "heading", "label": "Overskrift", "default": "Prøv det hjemme i [retur]" }, { "type": "text", "id": "text", "label": "Tekst", "default": "Passer det ikke? Fortryd købet, send det retur, og få pengene tilbage." } ] },
     { "type": "related", "name": "Passer godt til", "limit": 1, "settings": [ { "type": "text", "id": "heading", "label": "Overskrift", "default": "Passer godt til" }, { "type": "paragraph", "content": "Shopify vælger produkterne. Du kan styre valget med appen Search & Discovery." } ] },
     { "type": "size_guide", "name": "Størrelsesguide", "limit": 1, "settings": [

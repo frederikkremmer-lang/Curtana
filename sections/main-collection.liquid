@@ -1,4 +1,5 @@
 <div class="inner">
+  {% render 'cat-nav' %}
   <div class="coll-head">
     <h1 class="h-section">{{ section.settings.proeve_titel | default: collection.title }}</h1>
     {%- if section.settings.show_description and collection.description != blank -%}<div class="rte narrow" style="margin-inline:0">{{ collection.description }}</div>{%- endif -%}
@@ -68,7 +69,7 @@
             {%- if vare.title != blank -%}{%- assign vist = vist | plus: 1 -%}{% render 'product-card', product: vare, index: forloop.index0 %}{%- endif -%}
           {%- endfor -%}
         {%- endif -%}
-        {%- if vist == 0 -%}<div class="empty-note"><p>{% if active > 0 %}{{ 'collection.no_match' | t }}{% else %}{{ 'collection.empty' | t }}{% endif %}</p>{%- if active > 0 or collection.handle != 'all' -%}<a class="pill solid" href="{% if active > 0 %}{{ collection.url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}">{% if active > 0 %}{{ 'collection.clear' | t }}{% else %}{{ 'collection.see_all' | t }}{% endif %}</a>{%- endif -%}</div>{%- endif -%}
+        {%- if vist == 0 -%}<div class="empty-note"><p>{% if active > 0 %}{{ 'collection.no_match' | t }}{% else %}{{ 'collection.empty' | t }}{% endif %}</p>{%- if active > 0 -%}<a class="pill solid" href="{{ collection.url }}">{{ 'collection.clear' | t }}</a>{%- else -%}{% render 'shop-button' %}{%- endif -%}</div>{%- endif -%}
       {%- endfor -%}
     </div>
     {% render 'pagination', paginate: paginate %}

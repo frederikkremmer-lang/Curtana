@@ -1,7 +1,7 @@
 <div class="inner"><div class="narrow">
   <h1 class="h-section">{{ 'not_found.title' | t }}</h1>
-  <p style="margin:1.25rem 0 1.75rem">{{ 'not_found.text' | t }}</p>
-  <a class="pill solid" href="{{ routes.all_products_collection_url }}">{{ 'general.back_to_shop' | t }}</a>
+  <p style="margin:1.25rem 0 1.75rem">{% if collections['all'].products_count > 0 %}{{ 'not_found.text' | t }}{% else %}{{ 'not_found.text_no_items' | t }}{% endif %}</p>
+  {% render 'shop-button' %}
 </div></div>
 {% schema %}
 { "name": "Siden findes ikke", "settings": [] }

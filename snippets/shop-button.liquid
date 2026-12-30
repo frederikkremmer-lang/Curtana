@@ -1,0 +1,12 @@
+{%- doc -%}
+  Knap til smykkerne. Så længe butikken ingen varer har, fører den til forsiden i stedet.
+{%- enddoc -%}
+{%- liquid
+  assign shop_url = routes.root_url
+  assign shop_label = 'general.back_to_home' | t
+  if collections['all'].products_count > 0
+    assign shop_url = routes.all_products_collection_url
+    assign shop_label = 'general.back_to_shop' | t
+  endif
+-%}
+<a class="pill solid" href="{{ shop_url }}">{{ shop_label }}</a>
