@@ -348,7 +348,7 @@ function initShop(shop) {
 /* ============================== product page ============================ */
 function initProduct(page) {
   const variants = JSON.parse($('[data-variants]', page).textContent);
-  const sets = $$('[data-option]', page), idField = $('[data-variant-id]', page), buys = $$('[data-buy]', page);
+  const sets = $$('[data-option]', page), idField = $('[data-variant-id]', page), buys = $$('[data-buy]', page), notify = $('[data-notify]', page);
   const picks = () => sets.map(f => $('input:checked', f)?.value);
 
   const showMedia = id => {
@@ -375,6 +375,11 @@ function initProduct(page) {
     const complete = now.every(p => p !== undefined);
     const v = complete ? variants.find(x => x.options.every((o, i) => o === now[i])) : null;
     if (idField) { idField.value = v ? v.id : ''; idField.disabled = !v; }
+    if (notify) {
+      const field = $('[data-notify-variant]', notify);
+      if (field) field.value = now.filter(Boolean).join(' / ');
+      if (!notify.hasAttribute('data-posted') && !notify.querySelector('[role=alert]')) notify.hidden = complete ? !!v?.available : variants.some(x => x.available);
+    }
     if (!complete) return;
     buys.forEach(b => { b.disabled = !v?.available; b.textContent = !v ? S.unavailable : v.available ? S.add : S.soldOut; });
     if (!v) return;

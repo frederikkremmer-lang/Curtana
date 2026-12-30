@@ -1,0 +1,25 @@
+{%- doc -%}
+  Det runde billede i kategorigenvejene.
+  @param {string} name - Kategoriens navn
+  @param {collection} [col] - Kategorien
+{%- enddoc -%}
+{%- liquid
+  assign asset = ''
+  case name
+    when 'Ringe'
+      assign asset = 'mardoel-kategori-ringe.jpg'
+    when 'Halskæder'
+      assign asset = 'mardoel-kategori-halskaeder.jpg'
+    when 'Øreringe'
+      assign asset = 'mardoel-kategori-oereringe.jpg'
+    when 'Armbånd'
+      assign asset = 'mardoel-kategori-armbaand.jpg'
+  endcase
+-%}
+<i aria-hidden="true">
+  {%- if col.featured_image -%}
+    {{ col.featured_image | image_url: width: 160, height: 160, crop: 'center' | image_tag: class: 'cover', loading: 'lazy', alt: '' }}
+  {%- elsif asset != '' -%}
+    <img class="cover" loading="lazy" src="{{ asset | asset_url }}" alt="" width="80" height="80">
+  {%- endif -%}
+</i>

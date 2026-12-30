@@ -1,4 +1,5 @@
 <div class="inner">
+  {% render 'cat-nav' %}
   <div class="coll-head">
     <h1 class="h-section">{{ collection.title }}</h1>
     {%- if section.settings.show_description and collection.description != blank -%}<div class="rte narrow" style="margin-inline:0">{{ collection.description }}</div>{%- endif -%}

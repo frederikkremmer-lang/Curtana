@@ -22,6 +22,7 @@
     "calm": "Prøv det hjemme. Du har {{ days }} til at sende det retur.", "error": "Noget gik galt. Prøv igen."
   },
   "contact": { "name": "Navn", "email": "E-mail", "message": "Besked", "send": "Send besked", "sent": "Tak for din besked. Vi vender tilbage hurtigst muligt." },
+  "notify": { "heading": "Skriv dig op", "text": "Så får du en mail, når smykket er på lager igen. Vi bruger kun din mail til det.", "button": "Giv mig besked", "sent": "Tak. Du får en mail, når smykket er på lager igen.", "subject": "Kunden vil have besked, når varen er på lager" },
   "withdraw": { "link": "Fortryd aftale her", "subject": "Kunden fortryder sit køb", "order": "Ordrenummer", "email": "E-mail, hvor du får kvitteringen", "items": "Hvilke varer vil du fortryde? Lad feltet stå tomt, hvis det er hele ordren.", "confirm": "Bekræft fortrydelse", "sent": "Vi har modtaget din fortrydelse og sender dig en kvittering på e-mail.", "owner_note": "Kun synlig for dig: Formularen sender ikke selv en kvittering til kunden. Det skal være på plads, før butikken åbner." },
   "producer": { "maker": "Producent", "eu": "Ansvarlig i EU", "warnings": "Advarsler", "sku": "Varenummer" },
   "search": { "title": "Søg", "placeholder": "Hvad leder du efter?", "submit": "Søg", "results": { "one": "{{ count }} resultat for “{{ terms }}”", "other": "{{ count }} resultater for “{{ terms }}”" }, "none": "Vi fandt ikke noget for “{{ terms }}”. Prøv et andet ord." },

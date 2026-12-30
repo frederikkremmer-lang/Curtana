@@ -1,0 +1,23 @@
+{%- doc -%}
+  En lille farveprik ud fra navnet på farven. Ukendte navne giver ingen prik, kun teksten.
+  @param {string} name - Farvens navn, fx Guld
+  @param {string} [hex] - Farve fra Shopify, hvis den er valgt der
+{%- enddoc -%}
+{%- liquid
+  assign key = name | downcase
+  assign tone = hex | default: ''
+  if tone == ''
+    if key contains 'rosa' or key contains 'rose'
+      assign tone = '#dda48f'
+    elsif key contains 'guld' or key contains 'gold'
+      assign tone = '#dcb862'
+    elsif key contains 'sølv' or key contains 'silver' or key contains 'stål'
+      assign tone = '#c8ccd2'
+    elsif key contains 'sort'
+      assign tone = '#1d1a1b'
+    elsif key contains 'hvid'
+      assign tone = '#ffffff'
+    endif
+  endif
+-%}
+{%- if tone != '' -%}<i class="dot" style="--tone:{{ tone }}" aria-hidden="true"></i>{%- endif -%}

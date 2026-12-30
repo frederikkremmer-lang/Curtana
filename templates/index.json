@@ -261,6 +261,12 @@
         "text": "<p>Vi er ved at udvælge de første varer, og du kan ikke købe noget endnu. Skriv din mail, så hører du fra os, når butikken er klar.</p>",
         "anchor": "faa-besked"
       }
+    },
+    "photo": {
+      "type": "photo",
+      "settings": {
+        "heading": "Enkle smykker,\ntæt på"
+      }
     }
   },
   "order": [
@@ -268,6 +274,7 @@
     "story",
     "signup",
     "categories",
+    "photo",
     "products",
     "spotlight",
     "steps",

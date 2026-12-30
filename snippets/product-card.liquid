@@ -6,6 +6,7 @@
 {%- liquid
   assign delay = index | default: 0 | modulo: 4 | times: 90
   assign material = product.metafields.custom.materiale.value
+  assign label = product.metafields.custom.maerkat.value
 -%}
 <article class="product" data-product data-type="{{ product.type | handle }}" data-price="{{ product.price }}" data-inview='{"y":40}' data-spring="180,26" data-delay="{{ delay }}">
   <a class="shot" href="{{ product.url }}" tabindex="-1" aria-hidden="true" data-hover='{"scale":1.04}' data-hspring="300,22"><span data-target>
@@ -15,17 +16,29 @@
       {{ 'product-1' | placeholder_svg_tag: 'cover-svg' }}
     {%- endif -%}
   </span></a>
-  {%- if product.available == false -%}
-    <span class="tag">{{ 'product.sold_out' | t }}</span>
-  {%- elsif product.compare_at_price > product.price -%}
-    <span class="tag">{{ 'product.sale' | t }}</span>
-  {%- elsif product.tags contains 'Nyhed' -%}
-    <span class="tag">Nyhed</span>
-  {%- endif -%}
+  {%- capture tags -%}
+    {%- if product.available == false -%}
+      <span class="tag">{{ 'product.sold_out' | t }}</span>
+    {%- elsif product.compare_at_price > product.price -%}
+      <span class="tag">{{ 'product.sale' | t }}</span>
+    {%- elsif product.tags contains 'Nyhed' -%}
+      <span class="tag">Nyhed</span>
+    {%- endif -%}
+    {%- if label != blank -%}<span class="tag own">{{ label | escape }}</span>{%- endif -%}
+  {%- endcapture -%}
+  {%- if tags != blank -%}<div class="tags">{{ tags }}</div>{%- endif -%}
   <div class="meta">
     <div>
       <h3><a href="{{ product.url }}">{{ product.title }}</a></h3>
       {%- if material != blank -%}<p class="mat">{{ material }}</p>{%- endif -%}
+      {%- for option in product.options_with_values -%}
+        {%- assign option_name = option.name | downcase -%}
+        {%- if option_name == 'farve' or option_name == 'color' -%}
+          <ul class="dots-row" aria-label="{{ option.name | escape }}">
+            {%- for value in option.values -%}<li>{% render 'colour-dot', name: value.name, hex: value.swatch.color %}<span class="sr-only">{{ value.name }}</span></li>{%- endfor -%}
+          </ul>
+        {%- endif -%}
+      {%- endfor -%}
     </div>
     <p class="price">{% render 'price', price: product.price, compare: product.compare_at_price, varies: product.price_varies %}</p>
   </div>

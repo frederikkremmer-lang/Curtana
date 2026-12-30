@@ -1,0 +1,26 @@
+{%- doc -%}
+  Genveje til de andre kategorier. Viser kun kategorier, der har varer, og kun når der er mindst to steder at gå hen.
+{%- enddoc -%}
+{%- liquid
+  assign names = 'Nyheder,Ringe,Halskæder,Øreringe,Armbånd,Sæt,Gaver' | split: ','
+  assign shown = 0
+-%}
+{%- capture items -%}
+  {%- for name in names -%}
+    {%- liquid
+      assign h = name | handle
+      assign col = collections[h]
+      assign count = col.products_count | plus: 0
+    -%}
+    {%- if count > 0 -%}
+      {%- assign shown = shown | plus: 1 -%}
+      <li><a href="{{ col.url }}"{% if collection.handle == col.handle %} aria-current="page"{% endif %}>{% render 'cat-pic', name: name, col: col %}<span>{{ col.title }}</span></a></li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 1 -%}
+  <nav class="cat-nav" aria-label="{{ 'collection.title' | t }}"><ul>
+    <li><a href="{{ routes.all_products_collection_url }}"{% if collection.handle == 'all' %} aria-current="page"{% endif %}><i aria-hidden="true">{% render 'icon', name: 'star' %}</i><span>{{ 'collection.all' | t }}</span></a></li>
+    {{ items }}
+  </ul></nav>
+{%- endif -%}

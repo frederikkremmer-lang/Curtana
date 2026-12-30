@@ -19,8 +19,8 @@
           "type": "facts",
           "settings": {
             "show_material": true,
-            "text_1": "Leveres på [levering]",
-            "show_shipping": true
+            "text_1": "",
+            "show_shipping": false
           }
         },
         "variants_5": {
@@ -30,13 +30,6 @@
         "buy_6": {
           "type": "buy",
           "settings": {}
-        },
-        "assurance_7": {
-          "type": "assurance",
-          "settings": {
-            "heading": "Prøv det hjemme i [retur]",
-            "text": "Passer det ikke? Fortryd købet, send det retur, og få pengene tilbage."
-          }
         },
         "related_8": {
           "type": "related",
@@ -57,7 +50,7 @@
           "type": "accordion",
           "settings": {
             "heading": "Fragt og returnering",
-            "text": "<p>Leveres på [levering]. Fragten koster [fragt] og er gratis fra [fri fragt]. Du har [retur] til at fortryde købet, fra du får pakken.</p>"
+            "text": "<p>Leveres på [levering]. Fragtprisen vises, før du betaler. Du har [retur] til at fortryde købet, fra du får pakken.</p>"
           }
         },
         "accordion_11": {
@@ -72,6 +65,14 @@
           "settings": {
             "heading": "Producent og sikkerhed"
           }
+        },
+        "terms_7": {
+          "type": "terms",
+          "settings": {
+            "text_1": "Leveres på [levering]",
+            "text_2": "Fragtprisen vises, før du betaler",
+            "text_3": "[retur] til at fortryde købet"
+          }
         }
       },
       "block_order": [
@@ -81,7 +82,7 @@
         "facts_4",
         "variants_5",
         "buy_6",
-        "assurance_7",
+        "terms_7",
         "related_8",
         "size_guide_9",
         "accordion_10",
